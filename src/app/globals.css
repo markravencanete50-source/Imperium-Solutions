@@ -901,3 +901,43 @@ a.cap:hover{border-color:#B9CDEB}
 .ind:hover .ph-zoom{transform:scale(1.06)}
 .band--tight-bottom{padding-bottom:0}
 .other-title{margin-top:30px;font-size:1rem;color:var(--on-ink-muted)}
+
+/* Photo sections: the photograph fills the background under an even navy overlay; type sits on top.
+   No floating pictures beside text. On phones the overlay is uniform and darker so every line stays readable. */
+.on-dark{--on-ink:#FFFFFF;--on-ink-soft:#DCE5F1;--on-ink-muted:#B9C8DB;--ink-line:rgba(255,255,255,.18);--accent:var(--sky);color:#fff}
+.photo-sec{position:relative;overflow:hidden;isolation:isolate;background:var(--navy)}
+.photo-bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;background-repeat:no-repeat}
+.photo-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,35,64,.95) 0%,rgba(12,35,64,.86) 48%,rgba(12,35,64,.6) 100%)}
+.photo-sec--flip .photo-scrim{background:linear-gradient(270deg,rgba(12,35,64,.95) 0%,rgba(12,35,64,.86) 48%,rgba(12,35,64,.6) 100%)}
+.photo-sec--flip .split-text{margin-left:auto}
+html.js:not(.reduce) .photo-sec .photo-bg{animation:heroZoom 16s var(--ease) both}
+.on-dark h1,.on-dark h2,.on-dark h3{color:#fff}
+.on-dark .btn--amber{background:#fff;color:var(--navy)}
+.on-dark .btn--amber::before{background:var(--sky)}
+.on-dark .btn--amber:hover,.on-dark .btn--amber:focus-visible{color:var(--navy)}
+.on-dark .btn--ghost{color:#fff;border-color:rgba(255,255,255,.75)}
+.on-dark .btn--ghost::before{background:#fff}
+.on-dark .btn--ghost:hover,.on-dark .btn--ghost:focus-visible{color:var(--navy);border-color:#fff}
+.on-dark a:not(.btn){color:#fff;text-decoration-color:var(--sky)}
+.on-dark :focus-visible{outline-color:var(--sky)}
+.on-dark .tile{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.on-dark .ico{color:var(--sky)}
+
+.page-hero.has-img{padding-block:calc(var(--head) + clamp(48px,7vw,100px)) clamp(48px,7vw,96px)}
+.page-hero.has-img .page-hero-grid{grid-template-columns:minmax(0,1fr)}
+.page-hero.has-img .page-hero-text{max-width:42rem}
+.page-hero.has-img h1{max-width:22ch}
+.page-hero.has-img p{color:var(--on-ink-soft)}
+.split-text{max-width:44rem}
+.split-body{color:var(--on-ink-soft)}
+.on-dark .split-body strong{color:#fff}
+.about--overlay{display:block}
+.about--overlay .about-text{max-width:56rem}
+.about--overlay .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.about--overlay .facts li:last-child:nth-child(odd){grid-column:auto}
+@media (max-width:860px){.about--overlay .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .photo-scrim,.photo-sec--flip .photo-scrim{background:rgba(12,35,64,.88)}
+  .about--overlay .facts{grid-template-columns:minmax(0,1fr)}
+  .page-hero.has-img .actions .btn{flex:1 1 100%}
+}

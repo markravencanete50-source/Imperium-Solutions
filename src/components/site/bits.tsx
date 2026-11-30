@@ -57,7 +57,7 @@ export function IconLine({ icon, children }: { icon: IconName; children: ReactNo
   );
 }
 
-/** Hero for the inner pages: the title, one line, the next step, and a photograph. */
+/** Hero for the inner pages: the title, one line, the next step. A photograph, when given, fills the background under a navy overlay. */
 export function PageHero({
   title,
   lede,
@@ -72,7 +72,13 @@ export function PageHero({
   actions?: "book" | "none";
 }) {
   return (
-    <section className={`page-hero${image ? " has-img" : ""}`}>
+    <section className={`page-hero${image ? " has-img photo-sec on-dark" : ""}`}>
+      {image ? (
+        <>
+          <div className="photo-bg" role="img" aria-label={imageAlt ?? ""} style={{ backgroundImage: image }} />
+          <div className="photo-scrim" aria-hidden="true" />
+        </>
+      ) : null}
       <div className="wrap page-hero-grid">
         <div className="page-hero-text">
           <h1>{title}</h1>
@@ -88,11 +94,6 @@ export function PageHero({
             </div>
           ) : null}
         </div>
-        {image ? (
-          <div className="page-hero-img">
-            <Photo image={image} alt={imageAlt ?? ""} />
-          </div>
-        ) : null}
       </div>
     </section>
   );

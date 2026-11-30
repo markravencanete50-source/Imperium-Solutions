@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site, stats } from "@/lib/content";
-import { Photo, Rise, SectionHead, delay } from "./bits";
+import { Rise, SectionHead, delay } from "./bits";
 import DetailCard from "./DetailCard";
 import { Icon, type IconName } from "./icons";
 import { CountUp } from "./motion";
@@ -413,13 +413,15 @@ const facts: { icon: IconName; k: string; v: string }[] = [
 export function About({ compact = false }: { compact?: boolean }) {
   const shown = compact ? facts.slice(0, 4) : facts;
   return (
-    <section className="band band--raise" id="about" aria-labelledby="about-title">
-      <div className="wrap about">
-        <figure>
-          <Photo image="var(--img-about)" alt="A home office desk with a monitor in front of a bay window" />
-          {/* TODO: replace with real Imperium team photos and remove this note. */}
-          <figcaption>A home office, photographed by Michael Proctor.</figcaption>
-        </figure>
+    <section className="band photo-sec on-dark" id="about" aria-labelledby="about-title">
+      <div
+        className="photo-bg"
+        role="img"
+        aria-label="A home office desk with a monitor in front of a bay window"
+        style={{ backgroundImage: "var(--img-about)" }}
+      />
+      <div className="photo-scrim" aria-hidden="true" />
+      <div className="wrap about about--overlay">
         <div className="about-text">
           <Rise id="about-title">A managed team that works from home</Rise>
           <p data-reveal="">

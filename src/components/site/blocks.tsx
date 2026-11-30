@@ -1,19 +1,18 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Photo, SectionHead, delay } from "./bits";
+import { SectionHead, delay } from "./bits";
 import { Icon, type IconName } from "./icons";
 
 // Layout blocks that give the long pages structure: photo splits, icon cards, comparisons, proof, a marquee.
 // Nothing here hides content before it animates; motion is a short slide or a hover response only.
 
-/** Text on one side, a real photograph on the other. */
+/** A section whose photograph fills the background under a navy overlay, with the text on top. */
 export function Split({
   id,
   title,
   image,
   imageAlt,
   flip = false,
-  tone = "ink",
   children,
 }: {
   id?: string;
@@ -25,16 +24,15 @@ export function Split({
   children: ReactNode;
 }) {
   return (
-    <section className={`band${tone === "raise" ? " band--raise" : ""}`} aria-labelledby={id}>
-      <div className={`wrap split${flip ? " split--flip" : ""}`}>
+    <section className={`band photo-sec on-dark${flip ? " photo-sec--flip" : ""}`} aria-labelledby={id}>
+      <div className="photo-bg" role="img" aria-label={imageAlt} style={{ backgroundImage: image }} />
+      <div className="photo-scrim" aria-hidden="true" />
+      <div className="wrap">
         <div className="split-text" data-reveal="">
           <h2 id={id} className="sec-title">
             {title}
           </h2>
           <div className="split-body">{children}</div>
-        </div>
-        <div className="split-img" data-reveal="" style={delay(120)}>
-          <Photo image={image} alt={imageAlt} />
         </div>
       </div>
     </section>

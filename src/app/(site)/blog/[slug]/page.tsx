@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
-import { Photo, RelatedLinks } from "@/components/site/bits";
+import { RelatedLinks } from "@/components/site/bits";
 import { PostBody, PostCard, PostMeta } from "@/components/site/blog";
 import { getPost, postToc, posts } from "@/lib/blog/posts";
 import { site } from "@/lib/content";
@@ -61,15 +61,19 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <JsonLd data={postGraph(post)} />
-      <section className="page-hero has-img post-hero">
+      <section className="page-hero has-img post-hero photo-sec on-dark">
+        <div
+          className="photo-bg"
+          role="img"
+          aria-label={post.image.alt}
+          style={{ backgroundImage: `url("${post.image.src}")` }}
+        />
+        <div className="photo-scrim" aria-hidden="true" />
         <div className="wrap page-hero-grid">
           <div className="page-hero-text">
             <PostMeta post={post} />
             <h1 id="post-title">{post.title}</h1>
             <p>{post.excerpt}</p>
-          </div>
-          <div className="page-hero-img">
-            <Photo image={`url("${post.image.src}")`} alt={post.image.alt} />
           </div>
         </div>
       </section>
