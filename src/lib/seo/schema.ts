@@ -1,6 +1,6 @@
 import { site } from "@/lib/content";
 import { absoluteUrl, anchor, ids, logoUrl, publicEmail, sameAs } from "./config";
-import { CONTENT_LAST_MODIFIED, seoPages, type SeoPath } from "./pages";
+import { pageModified, seoPages, type SeoPath } from "./pages";
 import { seoServices } from "./services";
 import { postWordCount, posts, type Post } from "@/lib/blog/posts";
 
@@ -19,6 +19,22 @@ export function organizationNode(): JsonLdNode {
     logo: { "@type": "ImageObject", url: logoUrl, width: 512, height: 512 },
     description: site.description,
     numberOfEmployees: { "@type": "QuantitativeValue", minValue: 11, maxValue: 50 },
+    // Where the team works. City and country only: no street address is published on the site.
+    address: { "@type": "PostalAddress", addressLocality: site.teamCity, addressCountry: "PH" },
+    location: { "@type": "Place", name: `${site.teamCity}, Philippines`, address: { "@type": "PostalAddress", addressLocality: site.teamCity, addressCountry: "PH" } },
+    areaServed: [
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "United Kingdom" },
+    ],
+    knowsAbout: [
+      "Offshore staffing",
+      "Customer support outsourcing",
+      "Virtual assistance",
+      "Back office operations",
+      "Project management and operations",
+    ],
+    // Upwork's own badge, shown on the public profile linked in sameAs.
+    award: "Top Rated agency on Upwork",
     sameAs,
     ...(publicEmail
       ? {
@@ -65,7 +81,7 @@ export function webPageNode(path: SeoPath): JsonLdNode {
     name: path === "/" ? `${site.name} | ${page.title}` : `${page.title} | ${site.name}`,
     description: page.description,
     inLanguage: "en",
-    dateModified: CONTENT_LAST_MODIFIED,
+    dateModified: pageModified(path),
     isPartOf: { "@id": ids.website },
     about: { "@id": ids.org },
     publisher: { "@id": ids.org },
@@ -84,6 +100,26 @@ export function serviceNodes(): JsonLdNode[] {
     url: absoluteUrl("/services"),
     mainEntityOfPage: { "@id": anchor("/services", "webpage") },
   }));
+}
+
+/** The offshore staffing offer described on /offshore-staffing-philippines. */
+export function offshoreServiceNode(): JsonLdNode {
+  const path = "/offshore-staffing-philippines";
+  return {
+    "@type": "Service",
+    "@id": anchor(path, "service"),
+    name: "Offshore staffing in the Philippines",
+    serviceType: "Offshore staffing",
+    description:
+      "Managed offshore customer support, virtual assistance, and back office teams based in the Philippines, recruited, trained, scheduled, and supervised by Imperium and working on the client's hours.",
+    provider: { "@id": ids.org },
+    areaServed: [
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "United Kingdom" },
+    ],
+    url: absoluteUrl(path),
+    mainEntityOfPage: { "@id": anchor(path, "webpage") },
+  };
 }
 
 export function faqNode(items: { q: string; a: string }[], path: string): JsonLdNode {
@@ -105,6 +141,7 @@ export function pageGraph(path: SeoPath): JsonLdGraph {
   if (path !== "/") graph.push(breadcrumbNode(path));
   if (path === "/services") graph.push(...serviceNodes());
   if (path === "/blog") graph.push(blogNode());
+  if (path === "/offshore-staffing-philippines") graph.push(offshoreServiceNode());
   return { "@context": "https://schema.org", "@graph": graph };
 }
 

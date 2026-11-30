@@ -22,8 +22,8 @@ export default function Page() {
       <Coverage tone="raise" />
       <RelatedLinks
         items={[
-          { href: "/how-it-works", title: "How it works", text: "The first 90 days, step by step." },
-          { href: "/industries", title: "Industries", text: "Every industry accepted. See the work on record." },
+          { href: "/results", title: "Results", text: "100% Job Success on Upwork. See the engagements on record." },
+          { href: "/offshore-staffing-philippines", title: "Offshore staffing in the Philippines", text: "How a managed offshore team works and why businesses choose the Philippines." },
         ]}
       />
       <CtaBand />

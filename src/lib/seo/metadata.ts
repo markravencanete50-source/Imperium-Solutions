@@ -14,6 +14,7 @@ export function pageMetadata(path: SeoPath): Metadata {
     title: path === "/" ? { absolute: fullTitle } : page.title,
     description: page.description,
     alternates: { canonical: path },
+    ...(page.index === false ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: "website",
       siteName: site.name,

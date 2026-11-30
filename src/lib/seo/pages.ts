@@ -14,7 +14,8 @@ export type SeoPath =
   | "/careers"
   | "/privacy"
   | "/credits"
-  | "/blog";
+  | "/blog"
+  | "/offshore-staffing-philippines";
 
 export type SeoPage = {
   path: SeoPath;
@@ -26,15 +27,20 @@ export type SeoPage = {
   schemaType: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
   changeFrequency: "weekly" | "monthly" | "yearly";
   priority: number;
+  /** ISO date this page's content last changed. Falls back to CONTENT_LAST_MODIFIED. */
+  modified?: string;
+  /** false keeps the page out of the index and the sitemap (it is still crawlable and followed). */
+  index?: boolean;
 };
 
 export const seoPages: Record<SeoPath, SeoPage> = {
   "/": {
     path: "/",
-    title: "Managed Support and Back Office Teams",
+    title: "Offshore Support and Back Office Teams in the Philippines",
     crumb: "Home",
     description:
-      "Imperium Solutions provides managed customer support, virtual assistance, and back office teams for US and international businesses, run on your hours.",
+      "Imperium Solutions is a Top Rated offshore agency in the Philippines running managed customer support, virtual assistant, and back office teams on your hours.",
+    modified: "2026-11-30",
     schemaType: "WebPage",
     changeFrequency: "weekly",
     priority: 1,
@@ -94,7 +100,8 @@ export const seoPages: Record<SeoPath, SeoPage> = {
     title: "About Our Managed Teams",
     crumb: "About",
     description:
-      "Imperium Solutions Inc. is a Top Rated Upwork agency of 11 to 50 people. Our teams work from home on your hours, with supervision and quality checks included.",
+      "Imperium Solutions Inc. is a Top Rated Upwork agency of 11 to 50 people in the Philippines. Our teams work on your hours, with supervision and QA included.",
+    modified: "2026-11-30",
     schemaType: "AboutPage",
     changeFrequency: "monthly",
     priority: 0.7,
@@ -138,6 +145,7 @@ export const seoPages: Record<SeoPath, SeoPage> = {
     schemaType: "WebPage",
     changeFrequency: "yearly",
     priority: 0.1,
+    index: false,
   },
   "/blog": {
     path: "/blog",
@@ -149,9 +157,26 @@ export const seoPages: Record<SeoPath, SeoPage> = {
     changeFrequency: "weekly",
     priority: 0.7,
   },
+  "/offshore-staffing-philippines": {
+    path: "/offshore-staffing-philippines",
+    title: "Offshore Staffing Agency in the Philippines",
+    crumb: "Offshore staffing in the Philippines",
+    description:
+      "Imperium Solutions is a Top Rated offshore staffing agency in the Philippines: 100% Job Success on Upwork, 4,900+ hours, managed support and back office teams.",
+    schemaType: "WebPage",
+    changeFrequency: "monthly",
+    priority: 0.9,
+    modified: "2026-11-30",
+  },
 };
 
 export const seoPaths = Object.keys(seoPages) as SeoPath[];
+
+/** Paths that belong in the sitemap and the index. */
+export const indexedPaths = seoPaths.filter((p) => seoPages[p].index !== false);
+
+/** Last content change for a page. */
+export const pageModified = (path: SeoPath) => seoPages[path].modified ?? CONTENT_LAST_MODIFIED;
 
 /** Fixed date for sitemap lastModified and schema dateModified. Update when page content changes. */
 export const CONTENT_LAST_MODIFIED = "2026-11-26";

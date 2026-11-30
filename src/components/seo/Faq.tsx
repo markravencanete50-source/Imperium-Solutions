@@ -4,13 +4,25 @@ import { faqNode } from "@/lib/seo/schema";
 import JsonLd from "./JsonLd";
 
 /** Visible FAQ (details and summary, fully server rendered) with matching FAQPage JSON-LD. */
-export default function Faq() {
+export default function Faq({
+  items = homeFaq,
+  path = "/",
+  title = "Common questions",
+  lede = "Short answers before you book a call.",
+  tone = "mist",
+}: {
+  items?: { q: string; a: string }[];
+  path?: string;
+  title?: string;
+  lede?: string;
+  tone?: "mist" | "raise";
+} = {}) {
   return (
-    <section className="band band--mist" id="faq" aria-labelledby="faq-title">
+    <section className={`band band--${tone}`} id="faq" aria-labelledby="faq-title">
       <div className="wrap">
-        <SectionHead id="faq-title" title="Common questions" lede="Short answers before you book a call." />
+        <SectionHead id="faq-title" title={title} lede={lede} />
         <div className="faq">
-          {homeFaq.map((item) => (
+          {items.map((item) => (
             <details key={item.q}>
               <summary>{item.q}</summary>
               <p>{item.a}</p>
@@ -18,7 +30,7 @@ export default function Faq() {
           ))}
         </div>
       </div>
-      <JsonLd data={faqNode(homeFaq, "/")} />
+      <JsonLd data={faqNode(items, path)} />
     </section>
   );
 }

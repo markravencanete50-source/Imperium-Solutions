@@ -84,7 +84,11 @@ export default function Hero({ children }: { children?: ReactNode }) {
             </span>
           </h1>
           <p className="lede" data-load="" style={d(0.4)}>
-            For US and international businesses. You set the standards and hours. Imperium recruits, trains, and
+            An{" "}
+            <Link className="textlink" href="/offshore-staffing-philippines">
+              offshore team in the Philippines
+            </Link>{" "}
+            for US and international businesses. You set the standards and hours. Imperium recruits, trains, and
             supervises the team.
           </p>
           <ul className="plain hero-points" data-load="" style={d(0.5)}>

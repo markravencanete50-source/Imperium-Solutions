@@ -43,7 +43,7 @@ export const posts: Post[] = [
     excerpt:
       "Growth brings more customers and more support work. Here is how to tell when an outsourced support team makes sense, and how to start without handing over everything.",
     published: "2026-11-26",
-    updated: "2026-11-26",
+    updated: "2026-11-30",
     section: "Customer support",
     keywords: [
       "SaaS customer support outsourcing",
@@ -361,7 +361,9 @@ export const posts: Post[] = [
       {
         type: "p",
         text: [
-          "At Imperium Solutions, we provide managed customer support and back-office operations designed around your business requirements.",
+          "At Imperium Solutions, a ",
+          { text: "Top Rated offshore agency in the Philippines", href: "/offshore-staffing-philippines" },
+          ", we provide managed customer support and back-office operations designed around your business requirements.",
         ],
       },
       {
@@ -389,7 +391,9 @@ export const posts: Post[] = [
       {
         type: "p",
         text: [
-          "Our agency has documented experience supporting international businesses, including software companies, and our work can be reviewed through our ",
+          "Our agency has documented experience supporting international businesses, including software companies. See ",
+          { text: "the engagements on record", href: "/results" },
+          " or review our work through our ",
           { text: "public Upwork agency profile", href: "https://www.upwork.com/agencies/1296021528865828864/" },
           ".",
         ],
@@ -425,7 +429,7 @@ export const posts: Post[] = [
     ],
     related: [
       { href: "/services", title: "Services", text: "The front office and back office work we run." },
-      { href: "/how-it-works", title: "How it works", text: "The first 90 days, step by step." },
+      { href: "/offshore-staffing-philippines", title: "Offshore staffing in the Philippines", text: "How a managed offshore team works and why businesses choose the Philippines." },
     ],
   },
 ];

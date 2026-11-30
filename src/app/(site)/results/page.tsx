@@ -25,8 +25,8 @@ export default function Page() {
       <RelatedLinks
         tone="raise"
         items={[
-          { href: "/industries", title: "Industries", text: "Where the work was delivered and where we are ready to start." },
-          { href: "/how-it-works", title: "How it works", text: "What happens in the first 90 days." },
+          { href: "/testimonials", title: "Testimonials", text: "Client reviews quoted word for word from Upwork." },
+          { href: "/services", title: "Services", text: "The front office and back office work behind these results." },
         ]}
       />
       <CtaBand />

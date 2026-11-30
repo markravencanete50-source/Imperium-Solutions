@@ -12,7 +12,7 @@ export default function Page() {
     <>
       <PageHero
         title="Your growth partner"
-        lede="Imperium Solutions runs customer support and back office teams for US and international businesses."
+        lede="Imperium Solutions is a Top Rated offshore agency in the Philippines. We run customer support and back office teams for US and international businesses."
         image="var(--img-front)"
         imageAlt="A support headset with a microphone beside a laptop in a home office"
       />
@@ -22,8 +22,8 @@ export default function Page() {
       <RelatedLinks
         tone="raise"
         items={[
-          { href: "/how-it-works", title: "How it works", text: "The same 90 day plan for every engagement." },
-          { href: "/careers", title: "Careers", text: "Work from home with Imperium." },
+          { href: "/offshore-staffing-philippines", title: "Offshore staffing in the Philippines", text: "Why businesses hire an offshore team, and why they choose us." },
+          { href: "/results", title: "Results", text: "The engagements and Upwork figures on record." },
         ]}
       />
       <CtaBand />

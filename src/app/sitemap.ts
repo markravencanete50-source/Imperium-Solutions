@@ -1,14 +1,15 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo/config";
-import { CONTENT_LAST_MODIFIED, seoPages, seoPaths } from "@/lib/seo/pages";
+import { indexedPaths, pageModified, seoPages } from "@/lib/seo/pages";
 import { posts } from "@/lib/blog/posts";
 
 // Every indexable public route. /admin and /api are excluded on purpose.
-// lastModified is a fixed constant (cacheComponents forbids new Date() while prerendering).
+// Pages marked index: false (photo credits) are left out. lastModified is a fixed date per page
+// (cacheComponents forbids new Date() while prerendering).
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages: MetadataRoute.Sitemap = seoPaths.map((path) => ({
+  const pages: MetadataRoute.Sitemap = indexedPaths.map((path) => ({
     url: absoluteUrl(path),
-    lastModified: CONTENT_LAST_MODIFIED,
+    lastModified: pageModified(path),
     changeFrequency: seoPages[path].changeFrequency,
     priority: seoPages[path].priority,
   }));

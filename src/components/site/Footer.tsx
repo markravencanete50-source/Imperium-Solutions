@@ -20,6 +20,9 @@ export default function Footer() {
                 <Link href="/services">Services</Link>
               </li>
               <li>
+                <Link href="/offshore-staffing-philippines">Offshore staffing in the Philippines</Link>
+              </li>
+              <li>
                 <Link href="/how-it-works">How it works</Link>
               </li>
               <li>
