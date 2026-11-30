@@ -4,6 +4,7 @@
 // The description is the meta description: answer first, 140 to 160 characters.
 
 import { hireOffshoreTeamPost, offshoreVsNearshorePost } from "./offshorePosts";
+import { supportCostPost } from "./costPost";
 
 /** Inline text: plain, bold, or an internal or external link. */
 export type Inline = string | { b: string } | { text: string; href: string };
@@ -11,6 +12,9 @@ export type Inline = string | { b: string } | { text: string; href: string };
 export type Block =
   | { type: "p"; text: Inline[] }
   | { type: "h2"; id: string; text: string }
+  | { type: "h3"; text: string }
+  /** A data table. `total` styles the last row as a total. The caption is read by screen readers and shown above. */
+  | { type: "table"; caption: string; head: string[]; rows: string[][]; total?: boolean }
   | { type: "ul"; items: Inline[][] }
   /** A list where each item starts with a bold lead, for example "Coverage:" or "Days 1 to 30: Launch." */
   | { type: "defs"; ordered?: boolean; items: { lead: string; text: string }[] }
@@ -37,6 +41,7 @@ export type Post = {
 };
 
 export const posts: Post[] = [
+  supportCostPost,
   hireOffshoreTeamPost,
   offshoreVsNearshorePost,
   {
@@ -459,7 +464,8 @@ export function postWordCount(post: Post): number {
   const chunks: string[] = [];
   for (const b of post.body) {
     if (b.type === "p") chunks.push(inlineText(b.text));
-    else if (b.type === "h2") chunks.push(b.text);
+    else if (b.type === "h2" || b.type === "h3") chunks.push(b.text);
+    else if (b.type === "table") chunks.push(b.caption, ...b.head, ...b.rows.flat());
     else if (b.type === "ul") chunks.push(...b.items.map(inlineText));
     else if (b.type === "defs") chunks.push(...b.items.map((i) => `${i.lead} ${i.text}`));
     else chunks.push(b.title, b.text);

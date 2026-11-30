@@ -38,6 +38,35 @@ function BlockView({ block }: { block: Block }) {
       );
     case "h2":
       return <h2 id={block.id}>{block.text}</h2>;
+    case "h3":
+      return <h3>{block.text}</h3>;
+    case "table":
+      return (
+        <div className="post-table-wrap">
+          <table className={`post-table${block.total ? " post-table--total" : ""}`}>
+            <caption>{block.caption}</caption>
+            <thead>
+              <tr>
+                {block.head.map((h) => (
+                  <th key={h} scope="col">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((r) => (
+                <tr key={r[0]}>
+                  <th scope="row">{r[0]}</th>
+                  {r.slice(1).map((c, i) => (
+                    <td key={i}>{c}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     case "ul":
       return (
         <ul>

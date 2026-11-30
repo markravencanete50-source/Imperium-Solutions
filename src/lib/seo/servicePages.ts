@@ -80,7 +80,11 @@ export const servicePages: ServicePage[] = [
         title: "7 signs you need outsourced support",
         text: "How a SaaS company can tell when it is time.",
       },
-      { href: "/services/virtual-assistant-services", title: "Virtual assistant services", text: "Inbox, calendar, CRM, and admin work, managed for you." },
+      {
+        href: "/blog/customer-support-outsourcing-cost",
+        title: "What outsourced support costs",
+        text: "Illustrative hourly ranges, a cost comparison, and how to work out ROI.",
+      },
     ],
   },
   {
