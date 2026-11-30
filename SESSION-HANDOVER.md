@@ -138,3 +138,9 @@ Admin, Team (`/admin/team`, in the nav) lists every Firebase Auth user and lets 
 - `next.config.ts` 308 redirects imperium-solutions-one.vercel.app to imperiumsolutionsinc.com.
 - Search Console 2026-11-30: blog post was already indexed. /services and /results were "Discovered, currently not indexed". Indexing requested for the new page, /services, /results, /, and the blog post. Check again around 2026-12-07.
 - Open: Google Business Profile (needs Lee: does one exist, real address or service area), sameAs links (LinkedIn, Clutch, GBP) once they exist, a named author for blog posts, more Philippines/offshore blog posts.
+
+## 2026-11-30 later: service pages (LIVE, main d877f03)
+
+- `/services/outsourced-customer-support`, `/services/virtual-assistant-services`, `/services/back-office-operations`. Copy in `src/lib/seo/servicePages.ts`, template `src/app/(site)/services/[slug]/page.tsx`, graph `servicePageGraph` in `schema.ts` (WebPage, 3 level BreadcrumbList, Service, FAQPage). `Faq` takes `jsonLd={false}` when the page graph already has the FAQ, and `tone="ink"`.
+- Linked from /services (card row under the service deck), footer, offshore page, blog post, llms.txt; in the sitemap (16 URLs).
+- To add a service page: add an entry to `servicePages`; everything else picks it up.
