@@ -941,3 +941,95 @@ html.js:not(.reduce) .photo-sec .photo-bg{animation:heroZoom 16s var(--ease) bot
   .about--overlay .facts{grid-template-columns:minmax(0,1fr)}
   .page-hero.has-img .actions .btn{flex:1 1 100%}
 }
+
+/* OpsStory: animated explainer of how Imperium runs the operation (OpsStory.tsx).
+   Resting styles are the finished frame; keyframes only describe the way in. */
+.ops{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start}
+.ops-steps{display:grid;gap:10px}
+.ops-step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;width:100%;padding:16px 18px 0;text-align:left;font:inherit;color:var(--on-ink);background:var(--tile);border:1px solid var(--ink-line);border-radius:14px;cursor:pointer;overflow:hidden;transition:border-color .3s ease,background-color .3s ease}
+.ops-step:hover{border-color:#B9CDEB}
+.ops-step:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ops-num{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--accent);background:var(--accent-soft);transition:background-color .3s ease,color .3s ease}
+.ops-num .ico{color:inherit}
+.ops-step.is-on .ops-num,.ops-step.is-done .ops-num{color:#fff;background:var(--accent)}
+.ops-step.is-on{border-color:var(--accent)}
+.ops-txt{display:grid;gap:3px;padding-bottom:14px}
+.ops-t{font-weight:750;font-size:1.05rem}
+.ops-l{font-size:15px;line-height:1.45;color:var(--on-ink-soft)}
+.ops-prog{grid-column:1/-1;height:3px;margin-inline:-18px;background:transparent}
+.ops-prog i{display:block;height:100%;background:var(--accent);transform-origin:left;animation:opsProg var(--step-ms) linear both}
+@keyframes opsProg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.ops-stage{position:sticky;top:calc(var(--head) + 20px)}
+.ops-window{min-height:430px;background:var(--navy);border-radius:18px;color:#fff;overflow:hidden}
+.ops-dots{display:flex;align-items:center;gap:7px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px;color:#B9C8DB}
+.ops-dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
+.ops-dots span{margin-left:8px}
+.ops-scene{padding:clamp(18px,2.6vw,30px);display:grid;gap:16px}
+.ops-scene .ico{color:inherit}
+.ops-head{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:750;color:#fff}
+.ops-head > .ico{color:var(--sky)}
+.ops-live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#7BE0A8}
+.ops-live i{width:8px;height:8px;border-radius:50%;background:#7BE0A8;animation:opsBlink 1.4s ease-in-out infinite}
+@keyframes opsBlink{50%{opacity:.25}}
+.ops-tag{margin-left:auto;padding:3px 10px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);background:var(--sky);border-radius:999px}
+
+.ops-brief,.ops-team,.ops-queue,.ops-kpis{display:grid;gap:10px}
+.ops-brief li,.ops-kpis li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px}
+.ops-kpis li{grid-template-columns:minmax(0,1fr) auto}
+.ops-k{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#B9C8DB}
+.ops-v{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:#fff}
+.ops-kpis .ops-v .ico{color:#7BE0A8}
+.ops-tick{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;color:var(--navy);background:#7BE0A8}
+.ops-foot{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:15px;color:#DCE5F1;background:rgba(140,203,255,.12);border-radius:10px}
+.ops-foot .ico{color:var(--sky)}
+
+.ops-team li{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.1fr) auto;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px}
+.ops-av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:14px;font-weight:800;color:var(--navy);background:var(--sky)}
+.ops-role{font-weight:650}
+.ops-train{height:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
+.ops-train i{display:block;height:100%;background:var(--sky);transform-origin:left}
+.ops-chip{padding:4px 10px;font-size:12.5px;font-weight:700;white-space:nowrap;color:#0B3B24;background:#7BE0A8;border-radius:999px}
+.ops-chip.is-esc{color:var(--navy);background:#FFD37A}
+.ops-week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ops-day{display:grid;gap:6px;font-size:12.5px;font-weight:700;color:#B9C8DB;text-align:center}
+.ops-shift{display:block;height:34px;border-radius:8px;background:linear-gradient(180deg,var(--accent),#2D6FE0);transform-origin:bottom}
+
+.ops-queue li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px}
+.ops-ch{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--sky);background:rgba(140,203,255,.14)}
+.ops-msg{font-weight:600}
+
+.ops-chart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end;height:150px;padding:14px 16px 10px;background:rgba(255,255,255,.05);border-radius:12px}
+.ops-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:6px;height:100%;font-size:12.5px;font-weight:700;color:#B9C8DB;text-align:center}
+.ops-bar{display:block;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--sky),var(--accent));transform-origin:bottom}
+
+/* Scene entrances: each piece waits var(--i) beats of .45s */
+html.js:not(.reduce) .ops-in{animation:opsIn .6s var(--ease) calc(var(--i,0) * .45s) both}
+html.js:not(.reduce) .ops-slide{animation:opsSlide .7s var(--ease) calc(var(--i,0) * .45s) both}
+html.js:not(.reduce) .ops-pop{animation:opsPop .45s cubic-bezier(.3,1.6,.5,1) calc(var(--i,0) * .45s) both}
+html.js:not(.reduce) .ops-grow{animation:opsGrow 1.6s var(--ease) calc(var(--i,0) * .45s) both}
+html.js:not(.reduce) .ops-grow-y{animation:opsGrowY .9s var(--ease) calc(var(--i,0) * .45s) both}
+@keyframes opsIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes opsSlide{from{opacity:0;transform:translateX(-24px)}}
+@keyframes opsPop{from{opacity:0;transform:scale(.4)}}
+@keyframes opsGrow{from{transform:scaleX(0)}}
+@keyframes opsGrowY{from{transform:scaleY(0)}}
+html.js .ops:not([data-play]) .ops-stage *,html.js .ops:not([data-play]) .ops-prog i,.ops:hover .ops-prog i,.ops:focus-within .ops-prog i{animation-play-state:paused}
+html.reduce .ops-prog i,html.reduce .ops-live i{animation:none}
+
+@media (max-width:900px){
+  .ops{grid-template-columns:minmax(0,1fr)}
+  .ops-stage{position:static;order:-1}
+  .ops-window{min-height:470px}
+}
+@media (max-width:560px){
+  .ops-brief li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+  .ops-brief .ops-k{grid-column:1/-1}
+  .ops-team li{grid-template-columns:36px minmax(0,1fr) auto}
+  .ops-train{grid-column:2/-1;grid-row:2}
+  .ops-av{width:36px;height:36px}
+  .ops-queue li{grid-template-columns:30px minmax(0,1fr)}
+  .ops-queue .ops-chip{grid-column:2;justify-self:start}
+  .ops-step{padding-inline:14px}
+  .ops-prog{margin-inline:-14px}
+}

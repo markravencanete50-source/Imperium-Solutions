@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { CtaBand, PageHero, RelatedLinks } from "@/components/site/bits";
 import Timeline from "@/components/site/Timeline";
+import OpsStory from "@/components/site/OpsStory";
 import { Model, Needs } from "@/components/site/sections";
 
 export const metadata: Metadata = pageMetadata("/how-it-works");
@@ -17,6 +18,7 @@ export default function Page() {
         imageAlt="Headphones and a laptop on a desk"
       />
       <Breadcrumbs path="/how-it-works" />
+      <OpsStory />
       <Timeline />
       <Model />
       <Needs tone="raise" />
