@@ -162,3 +162,8 @@ Admin, Team (`/admin/team`, in the nav) lists every Firebase Auth user and lets 
 - Lee disliked white + orange. `--amber` now holds the primary blue (#1B5FCC, white text); `--sky` #8CCBFF is the highlight on navy. Class names like `btn--amber` are historical.
 - Lee said pages were "text only". `src/components/site/blocks.tsx`: Split, IconCards, Compare, ProofCards, Marquee. Offshore page and service pages are built from these; prose layout remains only on blog posts and legal pages.
 - Motion rules: never hide content (reveal is a 22px slide only), no lifting or shadowed cards (client rule), everything off under reduced motion. Hero photo slow zoom, marquee on home, heading underline grows, icon and photo hover.
+
+## 2026-11-30: photos as overlay backgrounds (LIVE, main 28786b9)
+
+- Lee: no pictures floating beside text. Every photo section now uses `.photo-sec` + `.photo-bg` + `.photo-scrim` with `.on-dark` (light type tokens). Applies to PageHero (bits.tsx), blog post hero, Split (blocks.tsx), About section (sections.tsx).
+- Phones (<=760px) use a flat rgba(12,35,64,.88) overlay so text stays readable.
