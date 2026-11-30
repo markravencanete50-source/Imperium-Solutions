@@ -3,6 +3,8 @@
 // Copy rules from the client apply: no em dashes, no decorative symbols, no emojis. Real photos only.
 // The description is the meta description: answer first, 140 to 160 characters.
 
+import { hireOffshoreTeamPost, offshoreVsNearshorePost } from "./offshorePosts";
+
 /** Inline text: plain, bold, or an internal or external link. */
 export type Inline = string | { b: string } | { text: string; href: string };
 
@@ -35,6 +37,8 @@ export type Post = {
 };
 
 export const posts: Post[] = [
+  hireOffshoreTeamPost,
+  offshoreVsNearshorePost,
   {
     slug: "signs-saas-company-needs-outsourced-customer-support",
     title: "7 Signs Your SaaS Company Needs Outsourced Customer Support",

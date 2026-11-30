@@ -182,7 +182,11 @@ export default function Page() {
             </ul>
             <p>
               The full plan, including what you provide and what we manage, is on{" "}
-              <Link href="/how-it-works">how it works</Link>. Timelines depend on your scope and staffing needs.
+              <Link href="/how-it-works">how it works</Link>. Timelines depend on your scope and staffing needs. For a
+              step by step plan, read{" "}
+              <Link href="/blog/how-to-hire-offshore-team-philippines">how to hire an offshore team in the Philippines</Link>
+              , or compare{" "}
+              <Link href="/blog/offshore-vs-nearshore-vs-onshore-support">offshore, nearshore, and onshore support</Link>.
             </p>
           </article>
         </div>
