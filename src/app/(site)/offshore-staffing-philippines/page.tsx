@@ -121,15 +121,24 @@ export default function Page() {
             <h2 id="offshore-services">Offshore services we run from the Philippines</h2>
             <ul>
               <li>
-                <strong>Customer support.</strong> Live chat, email, and voice support, ticket management, onboarding
+                <strong>
+                  <Link href="/services/outsourced-customer-support">Customer support.</Link>
+                </strong>{" "}
+                Live chat, email, and voice support, ticket management, onboarding
                 and account help, follow ups, and escalations.
               </li>
               <li>
-                <strong>Virtual assistance and administration.</strong> CRM and data work, inbox and calendar
+                <strong>
+                  <Link href="/services/virtual-assistant-services">Virtual assistance and administration.</Link>
+                </strong>{" "}
+                CRM and data work, inbox and calendar
                 management, sales administration, lead follow ups, and executive assistance.
               </li>
               <li>
-                <strong>Project management and operations.</strong> Project tracking, team coordination, workflow
+                <strong>
+                  <Link href="/services/back-office-operations">Project management and operations.</Link>
+                </strong>{" "}
+                Project tracking, team coordination, workflow
                 management, process documentation, and reporting.
               </li>
             </ul>

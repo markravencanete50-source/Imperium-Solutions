@@ -2,6 +2,7 @@ import { site } from "@/lib/content";
 import { absoluteUrl, anchor, ids, logoUrl, publicEmail, sameAs } from "./config";
 import { pageModified, seoPages, type SeoPath } from "./pages";
 import { seoServices } from "./services";
+import { servicePageFor, servicePagePath, type ServicePage } from "./servicePages";
 import { postWordCount, posts, type Post } from "@/lib/blog/posts";
 
 // Small typed helpers for schema.org JSON-LD. Everything marked up here is visible on the page.
@@ -97,9 +98,66 @@ export function serviceNodes(): JsonLdNode[] {
     serviceType: s.serviceType,
     description: s.description,
     provider: { "@id": ids.org },
-    url: absoluteUrl("/services"),
+    url: absoluteUrl(detailPath(s.id)),
     mainEntityOfPage: { "@id": anchor("/services", "webpage") },
   }));
+}
+
+const detailPath = (id: ServicePage["serviceId"]) => {
+  const p = servicePageFor(id);
+  return p ? servicePagePath(p) : "/services";
+};
+
+const areaServed = [
+  { "@type": "Country", name: "United States" },
+  { "@type": "Country", name: "United Kingdom" },
+];
+
+/** Graph for one service page: organization, website, the page, Home > Services > page breadcrumbs, the Service, and its FAQ. */
+export function servicePageGraph(page: ServicePage): JsonLdGraph {
+  const path = servicePagePath(page);
+  const url = absoluteUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationNode(),
+      websiteNode(),
+      {
+        "@type": "WebPage",
+        "@id": anchor(path, "webpage"),
+        url,
+        name: `${page.title} | ${site.name}`,
+        description: page.description,
+        inLanguage: "en",
+        dateModified: page.modified,
+        isPartOf: { "@id": ids.website },
+        about: { "@id": anchor(path, "service") },
+        breadcrumb: { "@id": anchor(path, "breadcrumb") },
+        publisher: { "@id": ids.org },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": anchor(path, "breadcrumb"),
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: seoPages["/"].crumb, item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: seoPages["/services"].crumb, item: absoluteUrl("/services") },
+          { "@type": "ListItem", position: 3, name: page.crumb, item: url },
+        ],
+      },
+      {
+        "@type": "Service",
+        "@id": anchor(path, "service"),
+        name: page.h1,
+        serviceType: page.serviceType,
+        description: page.answer.join(" "),
+        provider: { "@id": ids.org },
+        areaServed,
+        url,
+        mainEntityOfPage: { "@id": anchor(path, "webpage") },
+      },
+      faqNode(page.faq, path),
+    ],
+  };
 }
 
 /** The offshore staffing offer described on /offshore-staffing-philippines. */

@@ -4,6 +4,7 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { CtaBand, PageHero, RelatedLinks } from "@/components/site/bits";
 import Coverage from "@/components/site/Coverage";
 import { Model, Services } from "@/components/site/sections";
+import { servicePagePath, servicePages } from "@/lib/seo/servicePages";
 
 export const metadata: Metadata = pageMetadata("/services");
 
@@ -18,6 +19,10 @@ export default function Page() {
       />
       <Breadcrumbs path="/services" />
       <Services />
+      <RelatedLinks
+        tone="raise"
+        items={servicePages.map((p) => ({ href: servicePagePath(p), title: p.h1, text: p.lede }))}
+      />
       <Model />
       <Coverage tone="raise" />
       <RelatedLinks

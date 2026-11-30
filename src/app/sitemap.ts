@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo/config";
 import { indexedPaths, pageModified, seoPages } from "@/lib/seo/pages";
 import { posts } from "@/lib/blog/posts";
+import { servicePagePath, servicePages } from "@/lib/seo/servicePages";
 
 // Every indexable public route. /admin and /api are excluded on purpose.
 // Pages marked index: false (photo credits) are left out. lastModified is a fixed date per page
@@ -19,5 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: 0.6,
   }));
-  return [...pages, ...articles];
+  const services: MetadataRoute.Sitemap = servicePages.map((p) => ({
+    url: absoluteUrl(servicePagePath(p)),
+    lastModified: p.modified,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+  return [...pages, ...services, ...articles];
 }

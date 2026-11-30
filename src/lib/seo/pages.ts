@@ -54,6 +54,7 @@ export const seoPages: Record<SeoPath, SeoPage> = {
     schemaType: "CollectionPage",
     changeFrequency: "monthly",
     priority: 0.9,
+    modified: "2026-11-30",
   },
   "/how-it-works": {
     path: "/how-it-works",

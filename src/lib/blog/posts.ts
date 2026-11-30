@@ -231,7 +231,7 @@ export const posts: Post[] = [
         type: "p",
         text: [
           "A managed ",
-          { text: "back-office team", href: "/services" },
+          { text: "back-office team", href: "/services/back-office-operations" },
           " can help coordinate recurring workflows, allowing customer success managers to spend more time on adoption, retention, strategic relationships, and account development.",
         ],
       },
@@ -428,7 +428,7 @@ export const posts: Post[] = [
       },
     ],
     related: [
-      { href: "/services", title: "Services", text: "The front office and back office work we run." },
+      { href: "/services/outsourced-customer-support", title: "Outsourced customer support", text: "Live chat, email, and voice support, managed on your hours." },
       { href: "/offshore-staffing-philippines", title: "Offshore staffing in the Philippines", text: "How a managed offshore team works and why businesses choose the Philippines." },
     ],
   },
