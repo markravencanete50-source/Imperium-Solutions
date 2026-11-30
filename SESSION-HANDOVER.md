@@ -128,3 +128,13 @@ Admin, Team (`/admin/team`, in the nav) lists every Firebase Auth user and lets 
 - SEO: absolute title, meta description, canonical, Open Graph type article with published and modified times, JSON-LD graph (WebPage, ImageObject, BreadcrumbList Home > Blog > post, BlogPosting authored and published by the Organization, FAQPage). /blog carries a Blog node listing every post. Posts are in the sitemap (lastModified = post.updated) and in llms.txt. Blog is in the header nav and footer.
 - With cacheComponents, `dynamicParams` is not allowed. Unknown slugs call notFound(). With Partial Prefetching the first hit on an unknown slug streams with status 200 but carries noindex and the not found page; repeat hits return 404.
 - After deploy: request indexing for /blog and the post in Search Console.
+
+## 2026-11-30: offshore / Philippines SEO pass (LIVE, main 3dcefb2)
+
+- New landing page `/offshore-staffing-philippines` targets "offshore agency", "offshore staffing Philippines". Answer-first copy, Upwork proof (Top Rated, 100% JSS, 27 jobs, 4,900+ hours, since 2020), FAQ with FAQPage JSON-LD (`offshoreFaq` in `src/lib/seo/faq.ts`), a Service node, breadcrumbs. `Faq` now takes `items/path/title/lede/tone`.
+- Organization schema now has address Manila, PH (city and country only), areaServed US and UK, knowsAbout, award "Top Rated agency on Upwork".
+- Home title/description/hero lede/FAQ and About now name the Philippines. Internal links to the new page from hero, footer, about, services, blog post, llms.txt; /services and /results get more inbound links.
+- `seoPages` entries take `modified` (per page sitemap lastmod via `pageModified`) and `index: false` (/credits is now noindex and out of the sitemap).
+- `next.config.ts` 308 redirects imperium-solutions-one.vercel.app to imperiumsolutionsinc.com.
+- Search Console 2026-11-30: blog post was already indexed. /services and /results were "Discovered, currently not indexed". Indexing requested for the new page, /services, /results, /, and the blog post. Check again around 2026-12-07.
+- Open: Google Business Profile (needs Lee: does one exist, real address or service area), sameAs links (LinkedIn, Clutch, GBP) once they exist, a named author for blog posts, more Philippines/offshore blog posts.
