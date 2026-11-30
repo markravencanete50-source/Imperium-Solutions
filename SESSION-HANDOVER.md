@@ -149,3 +149,10 @@ Admin, Team (`/admin/team`, in the nav) lists every Firebase Auth user and lets 
 
 - Blog posts: `offshorePosts.ts` (hiring guide, offshore vs nearshore) and `costPost.ts` (client "Blog 2", support outsourcing cost, kept word for word apart from price ranges rebuilt with $, shorter title, internal links, Upwork line, CTA). Blog blocks now support `h3` and `table`. Indexing requested for all three.
 - UI: Lee called the abstract service tile graphics "empty illustrations / AI slop". Removed `graphics.tsx` and its CSS; service tiles are links to the service pages with an icon and the real task list. Scroll reveal no longer hides anything (only the hero load animation and parallax remain). CountUp and the timeline numbers are static. Statement text is static. Do not reintroduce hidden-until-scroll content or placeholder graphics.
+
+## 2026-11-30 night: light redesign (LIVE, main 93054d5)
+
+- Lee: the black/dark blue site looked bad; wanted fresh, appealing, professional, and the hero like MedvilleBrace (photo with overlay, no industry slideshow).
+- Tokens in `globals.css` `:root` (names are historical): `--ink` page field (white), `--bg-2`/`--tile` cool grey, `--on-ink` navy text, `--accent` #1B5FCC (icons, links, figures), `--amber` (main buttons, logo), `--navy` #0C2340 (footer, hero and statement overlays, text on amber). Dark surfaces re-scope the text tokens at the end of the file.
+- `Hero.tsx` is now a server component: full width photo (`--img-model`), navy gradient scrim, eyebrow, H1, actions, and an overlay panel of delivered industries linking to /industries. Stats render in their own band below.
+- Timeline is static. Admin (`admin.css`, `.adm` tokens) is untouched.
