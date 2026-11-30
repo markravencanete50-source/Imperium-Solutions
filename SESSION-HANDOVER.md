@@ -167,3 +167,9 @@ Admin, Team (`/admin/team`, in the nav) lists every Firebase Auth user and lets 
 
 - Lee: no pictures floating beside text. Every photo section now uses `.photo-sec` + `.photo-bg` + `.photo-scrim` with `.on-dark` (light type tokens). Applies to PageHero (bits.tsx), blog post hero, Split (blocks.tsx), About section (sections.tsx).
 - Phones (<=760px) use a flat rgba(12,35,64,.88) overlay so text stays readable.
+
+## 2026-11-30: animated "How Imperium runs your operation" explainer (LIVE, main c735b6f)
+
+- `src/components/site/OpsStory.tsx` + `.ops*` CSS at the end of globals.css. Four autoplay scenes (brief, team, live queue, weekly report), step tabs clickable, progress bar onAnimationEnd drives autoplay, paused off screen/hover, reduced motion shows finished frames.
+- On home it replaced `<Model />` (still on /how-it-works and service pages); also on /how-it-works above the Timeline.
+- Report scene is labelled "Example"; no invented performance numbers anywhere in it.
