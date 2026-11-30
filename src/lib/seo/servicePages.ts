@@ -1,5 +1,7 @@
 // One page per service line, rendered by src/app/(site)/services/[slug]/page.tsx.
 // Every fact here is already on the site (services, results, industries) or on the public Upwork profile.
+import type { IconName } from "@/components/site/icons";
+
 // Copy rules: no em dashes, emojis, or decorative symbols. Descriptions are 140 to 160 characters.
 
 export type ServicePage = {
@@ -18,7 +20,7 @@ export type ServicePage = {
   image: { css: string; alt: string };
   /** The answer first paragraph. The first sentence is bold on the page. */
   answer: [string, string];
-  included: { lead: string; text: string }[];
+  included: { lead: string; text: string; icon: IconName }[];
   /** Work on record for this service line, from the results page and the Upwork profile. */
   proof: string[];
   fit: string;
@@ -44,11 +46,11 @@ export const servicePages: ServicePage[] = [
       "The team answers live chat, email, and voice, manages tickets, and escalates what needs you, while Imperium handles hiring, training, scheduling, supervision, and quality checks.",
     ],
     included: [
-      { lead: "Live chat, email, and voice.", text: "Customers get a clear answer on the channel they chose." },
-      { lead: "Inquiries, onboarding, and account help.", text: "New customers get set up, and existing ones get unstuck." },
-      { lead: "Ticket management and follow ups.", text: "Every request is logged, followed up, and closed." },
-      { lead: "Escalations.", text: "Issues that need your team reach the right person with the context attached." },
-      { lead: "Coverage on your hours.", text: "Business hours, extended hours, or round the clock, for US Eastern, Central, Pacific, or UK time." },
+      { icon: "chat", lead: "Live chat, email, and voice.", text: "Customers get a clear answer on the channel they chose." },
+      { icon: "users", lead: "Inquiries, onboarding, and account help.", text: "New customers get set up, and existing ones get unstuck." },
+      { icon: "ticket", lead: "Ticket management and follow ups.", text: "Every request is logged, followed up, and closed." },
+      { icon: "shield", lead: "Escalations.", text: "Issues that need your team reach the right person with the context attached." },
+      { icon: "clock", lead: "Coverage on your hours.", text: "Business hours, extended hours, or round the clock, for US Eastern, Central, Pacific, or UK time." },
     ],
     proof: [
       "More than 900 hours of round the clock, multi agent live chat for a crypto and fintech company, covering transaction inquiries, verification, escalations, and shift coordination.",
@@ -104,10 +106,10 @@ export const servicePages: ServicePage[] = [
       "They manage inboxes and calendars, keep the CRM clean, follow up on leads, and handle admin work, and Imperium trains, supervises, and quality checks them so you are not managing a freelancer.",
     ],
     included: [
-      { lead: "Inbox and calendar.", text: "Email triaged, meetings booked, and appointments coordinated." },
-      { lead: "CRM management and data organization.", text: "Records kept clean and up to date." },
-      { lead: "Sales administration and lead follow ups.", text: "Leads followed up on time and the pipeline kept current." },
-      { lead: "Executive assistance.", text: "Admin tasks, scheduling, and coordination for founders and leaders." },
+      { icon: "calendar", lead: "Inbox and calendar.", text: "Email triaged, meetings booked, and appointments coordinated." },
+      { icon: "database", lead: "CRM management and data organization.", text: "Records kept clean and up to date." },
+      { icon: "trend", lead: "Sales administration and lead follow ups.", text: "Leads followed up on time and the pipeline kept current." },
+      { icon: "briefcase", lead: "Executive assistance.", text: "Admin tasks, scheduling, and coordination for founders and leaders." },
     ],
     proof: [
       "466 hours as Operations Manager and CEO Assistant for one client, rated 5 stars.",
@@ -155,10 +157,10 @@ export const servicePages: ServicePage[] = [
       "You set the processes and standards, and Imperium recruits, trains, supervises, and reports on the team that runs them.",
     ],
     included: [
-      { lead: "Project tracking and team coordination.", text: "Tasks, owners, and deadlines kept visible and current." },
-      { lead: "Digital operations and workflow management.", text: "Recurring operational work run the same way every time." },
-      { lead: "Process documentation.", text: "How the work is done, written down so it does not live in one person's head." },
-      { lead: "Weekly and monthly reporting.", text: "KPIs tracked, with weekly updates and a monthly operational review." },
+      { icon: "clipboard", lead: "Project tracking and team coordination.", text: "Tasks, owners, and deadlines kept visible and current." },
+      { icon: "workflow", lead: "Digital operations and workflow management.", text: "Recurring operational work run the same way every time." },
+      { icon: "file", lead: "Process documentation.", text: "How the work is done, written down so it does not live in one person's head." },
+      { icon: "chart", lead: "Weekly and monthly reporting.", text: "KPIs tracked, with weekly updates and a monthly operational review." },
     ],
     proof: [
       "835 hours of project management, digital operations, and support for college education marketing, across two 5 star engagements.",

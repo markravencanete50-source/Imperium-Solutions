@@ -5,14 +5,21 @@ import Faq from "@/components/seo/Faq";
 import JsonLd from "@/components/seo/JsonLd";
 import { CtaBand, PageHero, RelatedLinks } from "@/components/site/bits";
 import Coverage from "@/components/site/Coverage";
-import { StatStrip } from "@/components/site/sections";
-import { site } from "@/lib/content";
+import { Model, StatStrip } from "@/components/site/sections";
+import { IconCards, ProofCards, Split } from "@/components/site/blocks";
+import { industries, site } from "@/lib/content";
 import { ogImageAlt, ogImageUrl } from "@/lib/seo/config";
 import { seoPages } from "@/lib/seo/pages";
 import { servicePageGraph } from "@/lib/seo/schema";
 import { getServicePage, servicePagePath, servicePages } from "@/lib/seo/servicePages";
 
 // One page per service line. Copy lives in src/lib/seo/servicePages.ts.
+const splitImage: Record<string, { css: string; alt: string }> = {
+  "customer-support": { css: "var(--img-about)", alt: "A home office desk with a monitor in front of a bay window" },
+  "virtual-assistance": { css: "var(--img-front)", alt: "A support headset with a microphone beside a laptop in a home office" },
+  "project-operations": { css: "var(--img-about)", alt: "A home office desk with a monitor in front of a bay window" },
+};
+
 // With cacheComponents, `dynamicParams` is not allowed, so an unknown slug is rejected with notFound().
 export function generateStaticParams() {
   return servicePages.map((p) => ({ slug: p.slug }));
@@ -71,67 +78,53 @@ export default async function Page({ params }: Props) {
           </ol>
         </div>
       </nav>
-      <section className="band legal-page">
-        <div className="wrap legal-grid">
-          <nav className="toc post-toc" aria-label="Other services">
-            <p>Other services</p>
-            <ol className="plain">
-              {others.map((o) => (
-                <li key={o.slug}>
-                  <Link href={servicePagePath(o)}>{o.h1}</Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/offshore-staffing-philippines">Offshore staffing in the Philippines</Link>
-              </li>
-              <li>
-                <Link href="/services">All services</Link>
-              </li>
-            </ol>
-          </nav>
-          <article className="prose post-prose">
-            <p>
-              <strong>{page.answer[0]}</strong> {page.answer[1]}
-            </p>
-
-            <h2 id="included">What is included</h2>
-            <ul className="plain post-defs">
-              {page.included.map((it) => (
-                <li key={it.lead}>
-                  <strong>{it.lead}</strong> {it.text}
-                </li>
-              ))}
-            </ul>
-
-            <h2 id="managed">Managed for you, not just staffed</h2>
-            <p>
-              You define the responsibilities, the coverage hours, the service standards, and one point of contact.
-              Imperium handles recruitment, onboarding and training, scheduling and supervision, quality assurance,
-              coaching and escalations, and weekly performance updates with a monthly review. The first 90 days follow{" "}
-              <Link href="/how-it-works">the same plan for every engagement</Link>.
-            </p>
-
-            <h2 id="record">Work on record</h2>
-            <ul>
-              {page.proof.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-            <p>
-              Imperium is one of the Top Rated agencies in the Philippines on Upwork. See{" "}
-              <Link href="/results">our results</Link>, read <Link href="/testimonials">client reviews</Link>, or
-              check every figure on the{" "}
-              <a href={site.upworkUrl} target="_blank" rel="noopener">
-                Upwork agency profile
-              </a>
-              .
-            </p>
-
+      <Split id="overview" title={`${page.crumb}, managed for you`} image={splitImage[page.serviceId].css} imageAlt={splitImage[page.serviceId].alt}>
+        <p>
+          <strong>{page.answer[0]}</strong> {page.answer[1]}
+        </p>
+        <p>
+          You define the responsibilities, the coverage hours, the service standards, and one point of contact. The
+          first 90 days follow <Link href="/how-it-works">the same plan for every engagement</Link>.
+        </p>
+      </Split>
+      <IconCards
+        id="included"
+        title="What is included"
+        tone="raise"
+        cols={page.included.length === 4 ? 2 : 3}
+        items={page.included.map((it) => ({ icon: it.icon, title: it.lead.replace(/\.$/, ""), text: it.text }))}
+      />
+      <Model />
+      <ProofCards id="record" title="Work on record" lede="Imperium is one of the Top Rated agencies in the Philippines on Upwork." items={page.proof} tone="raise">
+        See <Link href="/results">our results</Link>, read <Link href="/testimonials">client reviews</Link>, or check every
+        figure on the{" "}
+        <a href={site.upworkUrl} target="_blank" rel="noopener">
+          Upwork agency profile
+        </a>
+        .
+      </ProofCards>
+      <section className="band" aria-labelledby="who">
+        <div className="wrap">
+          <div className="sec-head">
             <h2 id="who">Who it is for</h2>
-            <p>
-              {page.fit} See <Link href="/industries">the industries we work with</Link>.
-            </p>
-          </article>
+            <p>{page.fit}</p>
+          </div>
+          <div className="chips">
+            {industries.map((i) => (
+              <Link key={i.key} href="/industries">
+                {i.name}
+              </Link>
+            ))}
+          </div>
+          <h3 className="other-title">Other services</h3>
+          <div className="chips">
+            {others.map((o) => (
+              <Link key={o.slug} href={servicePagePath(o)}>
+                {o.h1}
+              </Link>
+            ))}
+            <Link href="/offshore-staffing-philippines">Offshore staffing in the Philippines</Link>
+          </div>
         </div>
       </section>
       <section className="band band--raise statband" aria-label="Upwork track record">

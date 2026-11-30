@@ -6,6 +6,8 @@ import Hero from "@/components/site/Hero";
 import Timeline from "@/components/site/Timeline";
 import Industries from "@/components/site/Industries";
 import Contact from "@/components/site/Contact";
+import { Marquee } from "@/components/site/blocks";
+import { marqueeServices } from "@/lib/content";
 import { Model, Results, Services, StatStrip } from "@/components/site/sections";
 
 
@@ -18,6 +20,7 @@ export default function HomePage() {
       <Hero>
         <StatStrip />
       </Hero>
+      <Marquee items={marqueeServices} label="Work our teams run" />
       <Services />
       <Model />
       <Timeline />
