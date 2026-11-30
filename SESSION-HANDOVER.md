@@ -156,3 +156,9 @@ Admin, Team (`/admin/team`, in the nav) lists every Firebase Auth user and lets 
 - Tokens in `globals.css` `:root` (names are historical): `--ink` page field (white), `--bg-2`/`--tile` cool grey, `--on-ink` navy text, `--accent` #1B5FCC (icons, links, figures), `--amber` (main buttons, logo), `--navy` #0C2340 (footer, hero and statement overlays, text on amber). Dark surfaces re-scope the text tokens at the end of the file.
 - `Hero.tsx` is now a server component: full width photo (`--img-model`), navy gradient scrim, eyebrow, H1, actions, and an overlay panel of delivered industries linking to /industries. Stats render in their own band below.
 - Timeline is static. Admin (`admin.css`, `.adm` tokens) is untouched.
+
+## 2026-11-30 late night: blue palette, structured blocks, motion (LIVE, main d8ea0e7)
+
+- Lee disliked white + orange. `--amber` now holds the primary blue (#1B5FCC, white text); `--sky` #8CCBFF is the highlight on navy. Class names like `btn--amber` are historical.
+- Lee said pages were "text only". `src/components/site/blocks.tsx`: Split, IconCards, Compare, ProofCards, Marquee. Offshore page and service pages are built from these; prose layout remains only on blog posts and legal pages.
+- Motion rules: never hide content (reveal is a 22px slide only), no lifting or shadowed cards (client rule), everything off under reduced motion. Hero photo slow zoom, marquee on home, heading underline grows, icon and photo hover.
