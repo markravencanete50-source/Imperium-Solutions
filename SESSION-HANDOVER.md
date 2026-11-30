@@ -144,3 +144,8 @@ Admin, Team (`/admin/team`, in the nav) lists every Firebase Auth user and lets 
 - `/services/outsourced-customer-support`, `/services/virtual-assistant-services`, `/services/back-office-operations`. Copy in `src/lib/seo/servicePages.ts`, template `src/app/(site)/services/[slug]/page.tsx`, graph `servicePageGraph` in `schema.ts` (WebPage, 3 level BreadcrumbList, Service, FAQPage). `Faq` takes `jsonLd={false}` when the page graph already has the FAQ, and `tone="ink"`.
 - Linked from /services (card row under the service deck), footer, offshore page, blog post, llms.txt; in the sitemap (16 URLs).
 - To add a service page: add an entry to `servicePages`; everything else picks it up.
+
+## 2026-11-30 evening: blog posts + UI cleanup (LIVE, main 41d9a87)
+
+- Blog posts: `offshorePosts.ts` (hiring guide, offshore vs nearshore) and `costPost.ts` (client "Blog 2", support outsourcing cost, kept word for word apart from price ranges rebuilt with $, shorter title, internal links, Upwork line, CTA). Blog blocks now support `h3` and `table`. Indexing requested for all three.
+- UI: Lee called the abstract service tile graphics "empty illustrations / AI slop". Removed `graphics.tsx` and its CSS; service tiles are links to the service pages with an icon and the real task list. Scroll reveal no longer hides anything (only the hero load animation and parallax remain). CountUp and the timeline numbers are static. Statement text is static. Do not reintroduce hidden-until-scroll content or placeholder graphics.
