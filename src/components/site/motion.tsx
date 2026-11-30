@@ -1,19 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 // Small client side motion pieces: counting figures and text that rolls when it changes.
 
-function prefersReduce() {
-  return typeof document !== "undefined" && document.documentElement.classList.contains("reduce");
-}
 
-/** A figure that counts up the first time it scrolls into view. Renders the final value on the server. */
+/** A figure, shown at its real value. (It used to count up; that showed wrong numbers mid animation.) */
 export function CountUp({
   value,
   suffix = "",
   plain = false,
-  delayMs = 150,
   className,
 }: {
   value: number;
@@ -22,46 +18,7 @@ export function CountUp({
   delayMs?: number;
   className?: string;
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const format = (n: number) => (plain ? String(n) : n.toLocaleString("en-US")) + suffix;
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prefersReduce() || !("IntersectionObserver" in window)) return;
-    let raf = 0;
-    let timer = 0;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0].isIntersecting) return;
-        io.disconnect();
-        timer = window.setTimeout(() => {
-          const start = plain ? value - 60 : 0;
-          const t0 = performance.now();
-          const tick = (t: number) => {
-            const k = Math.min(1, (t - t0) / 1600);
-            const e = 1 - Math.pow(1 - k, 4);
-            const v = Math.round(start + (value - start) * e);
-            el.textContent = (plain ? String(v) : v.toLocaleString("en-US")) + suffix;
-            if (k < 1) raf = requestAnimationFrame(tick);
-          };
-          raf = requestAnimationFrame(tick);
-        }, delayMs);
-      },
-      { threshold: 0.5 }
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-      window.clearTimeout(timer);
-    };
-  }, [value, suffix, plain, delayMs]);
-
-  return (
-    <span ref={ref} className={className} suppressHydrationWarning>
-      {format(value)}
-    </span>
-  );
+  return <span className={className}>{(plain ? String(value) : value.toLocaleString("en-US")) + suffix}</span>;
 }
 
 /** Text that rolls to its new value. */

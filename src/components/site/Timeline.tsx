@@ -28,7 +28,7 @@ const stages: { to: number; days: string; title: string; text: string; icon: Ico
   },
 ];
 
-/** The 90 day plan. The line draws with the scroll and each number fills in as it is reached. */
+/** The 90 day plan. The line draws with the scroll; the numbers are static. */
 export default function Timeline() {
   const ref = useRef<HTMLOListElement>(null);
 
@@ -38,18 +38,6 @@ export default function Timeline() {
     const items = Array.from(tl.querySelectorAll<HTMLLIElement>("li"));
     const reduce = document.documentElement.classList.contains("reduce");
     let ticking = false;
-
-    const runNumber = (el: HTMLElement) => {
-      const end = Number(el.dataset.to);
-      const from = end - 30;
-      const t0 = performance.now();
-      const tick = (t: number) => {
-        const k = Math.min(1, (t - t0) / 900);
-        el.textContent = String(Math.round(from + (end - from) * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
 
     const draw = () => {
       ticking = false;
@@ -61,12 +49,7 @@ export default function Timeline() {
       }
       tl.style.setProperty("--p", p.toFixed(3));
       items.forEach((li, i) => {
-        const on = p >= i / 3 + 0.015;
-        if (on && !li.classList.contains("is-on") && !reduce) {
-          const num = li.querySelector<HTMLElement>(".tl-num");
-          if (num) runNumber(num);
-        }
-        li.classList.toggle("is-on", on);
+        li.classList.toggle("is-on", p >= i / 3 + 0.015);
       });
     };
     const onScroll = () => {
@@ -96,7 +79,7 @@ export default function Timeline() {
           {stages.map((s) => (
             <li key={s.to} className="tile">
               <div className="tl-top">
-                <div className="tl-num" data-to={s.to} suppressHydrationWarning>
+                <div className="tl-num">
                   {s.to}
                 </div>
                 <Icon name={s.icon} size={28} />

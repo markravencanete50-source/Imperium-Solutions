@@ -85,14 +85,6 @@ section[id]{scroll-margin-top:calc(var(--head) + 8px)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
 /* Scroll reveals. Hidden states apply only when scripts run and motion is allowed. */
-html.js:not(.reduce) [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease) var(--d,0ms),transform 1s var(--ease) var(--d,0ms)}
-html.js:not(.reduce) [data-reveal][data-in]{opacity:1;transform:none}
-html.js:not(.reduce) [data-reveal="rise"]{opacity:1;transform:none;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
-html.js:not(.reduce) [data-reveal="rise"] > .rise-in{display:block;transform:translateY(110%);transition:transform 1.1s var(--ease) var(--d,0ms)}
-html.js:not(.reduce) [data-reveal="rise"][data-in] > .rise-in{transform:none}
-html.js:not(.reduce) [data-reveal="wipe"]{opacity:1;transform:none}
-html.js:not(.reduce) [data-reveal="wipe"] .ph-zoom{clip-path:inset(0 0 100% 0);transform:scale(1.2);transition:clip-path 1.25s var(--ease-wipe) var(--d,0ms),transform 1.9s var(--ease) var(--d,0ms)}
-html.js:not(.reduce) [data-reveal="wipe"][data-in] .ph-zoom{clip-path:inset(0 0 0 0);transform:scale(1)}
 
 /* Photographs: wipe in, settle, then drift with the scroll */
 .ph{position:relative;overflow:hidden;background:var(--ink-2)}
@@ -236,9 +228,7 @@ html.js:not(.reduce) [data-load]{animation:loadIn .9s var(--ease) var(--d,0s) bo
 .tl li::before{content:"";position:absolute;z-index:1;left:0;top:-38px;width:20px;height:20px;border-radius:50%;background:var(--bg-2);border:4px solid var(--ink-line);transition:background-color .4s ease,border-color .4s ease}
 .tl li.is-on::before{background:var(--amber);border-color:var(--amber)}
 .tl-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.tl-num{font-weight:800;font-stretch:118%;font-size:clamp(2.8rem,5vw,4.2rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--on-ink);transition:color .5s ease}
-.tl li.is-on .tl-num{color:var(--amber)}
-html:not(.js) .tl-num,html.reduce .tl-num{color:var(--amber)}
+.tl-num{font-weight:800;font-stretch:118%;font-size:clamp(2.8rem,5vw,4.2rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--amber)}
 .tl-days{margin-top:8px;font-size:14px;font-weight:700;color:var(--on-ink-muted)}
 .tl h3{margin-top:12px}
 .tl p{margin-top:8px;color:var(--on-ink-soft)}
@@ -317,10 +307,7 @@ html:not(.js) .tl-num,html.reduce .tl-num{color:var(--amber)}
 .st-bg{position:absolute;inset:-14% 0;background-size:cover;background-position:center;opacity:.5;will-change:transform}
 .statement::after{content:"";position:absolute;inset:0;background:rgba(11,12,21,.62)}
 .st-text{position:relative;z-index:1;max-width:20ch;font-weight:800;font-stretch:114%;font-size:clamp(1.9rem,4.6vw,3.8rem);line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
-.st-text .w{transition:opacity .3s linear,color .3s linear}
-html.js:not(.reduce) .st-text .w{opacity:.4}
-html.js:not(.reduce) .st-text .w.lit{opacity:1}
-html.js:not(.reduce) .st-text .w.lit.amber{color:var(--amber)}
+.st-text .amber{color:var(--amber)}
 
 /* Inner page hero, related links, closing band */
 .page-hero{background:var(--ink);color:var(--on-ink);padding-block:calc(var(--head) + clamp(32px,4.6vw,64px)) clamp(36px,5vw,68px)}
@@ -690,9 +677,15 @@ html:has(dialog[open]){overflow:hidden}
 .deck-head h3{font-size:clamp(1.4rem,2.2vw,1.75rem)}
 .deck-head p{color:var(--on-ink-soft)}
 .deck-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,18px)}
-.cap{padding:14px 14px 22px}
-.cap .mg{margin-bottom:18px}
-.cap-title,.cap-line,.cap .dc-open{margin-inline:8px}
+.cap{display:flex;flex-direction:column;padding:clamp(20px,2.3vw,28px);color:inherit;text-decoration:none;transition:background-color .25s ease}
+.cap:hover,.cap:focus-visible{background:var(--tile-hover)}
+.cap-ico{display:grid;place-items:center;width:44px;height:44px;margin-bottom:18px;color:var(--amber);background:var(--mg-bg);border-radius:10px}
+.cap-tasks{margin-top:16px;display:grid;gap:8px;font-size:15px;line-height:1.45;color:var(--on-ink)}
+.cap-tasks li{position:relative;padding-left:20px}
+.cap-tasks li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.cap-more{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:20px;font-size:15px;font-weight:700;color:var(--on-ink)}
+.cap-more .ico{color:var(--amber);transition:transform .3s var(--ease)}
+.cap:hover .cap-more .ico{transform:translateX(4px)}
 .cap-title{font-size:1.15rem;font-weight:720;font-stretch:106%;line-height:1.25}
 .cap-line{margin-top:6px;font-size:15px;line-height:1.45;color:var(--on-ink-soft)}
 @media (max-width:960px){.deck-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -736,92 +729,6 @@ html.reduce .model-pulse{opacity:1;left:calc(50% - 5px)}
   .ind.dc .dc-open{flex-basis:100%;padding-top:12px}
 }
 
-/* Motion graphics: a still frame shows the finished state; the loop runs once the tile has scrolled in */
-.mg{position:relative;aspect-ratio:240/140;max-width:100%;overflow:hidden;background:var(--mg-bg);border-radius:9px}
-.mg-svg{display:block;width:100%;height:100%}
-.mg-svg *{transform-box:fill-box;transform-origin:center}
-.mg-soft,.mg-day,.mg-node{fill:var(--mg-soft)}
-.mg-line,.mg-tick,.mg-cell{fill:var(--mg-line)}
-.mg-line--dim{fill:var(--mg-dim)}
-.mg-amber,.mg-fill{fill:var(--amber)}
-.mg-amber-dim{fill:#5B4A1A}
-.mg-ink,.mg-badge-n{fill:var(--ink)}
-.mg-ring,.mg-stroke{fill:none;stroke:var(--mg-line);stroke-width:2.2;stroke-linejoin:round}
-.mg-check{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
-.mg-label{fill:var(--on-ink-muted);font:600 10px var(--font)}
-.mg-badge-n{font:800 13px var(--font)}
-.mg-cell{fill:var(--amber)}
-.mg-day{fill:var(--amber)}
-.mg-window,.mg-track,.mg-bar{transform-origin:left center}
-
-html:not(.reduce) [data-in] .mg-a{animation:mgBubble 6s var(--ease) infinite backwards}
-html:not(.reduce) [data-in] .mg-a2{animation-delay:.8s}
-html:not(.reduce) [data-in] .mg-a3{animation-delay:1.6s}
-html:not(.reduce) [data-in] .mg-a4{animation-delay:2.4s}
-html:not(.reduce) [data-in] .mg-typing circle{animation:mgDot 1s ease-in-out infinite}
-html:not(.reduce) [data-in] .mg-dot2{animation-delay:.15s}
-html:not(.reduce) [data-in] .mg-dot3{animation-delay:.3s}
-@keyframes mgBubble{0%{opacity:0;transform:translateY(10px)}8%{opacity:1;transform:none}84%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
-@keyframes mgDot{0%,100%{transform:none}50%{transform:translateY(-3px)}}
-
-html:not(.reduce) [data-in] .mg-fill{animation:mgFill 6s var(--ease) infinite backwards}
-html:not(.reduce) [data-in] .mg-check{animation:mgCheck 6s var(--ease) infinite backwards}
-html:not(.reduce) [data-in] .mg-r2 *{animation-delay:1.1s}
-html:not(.reduce) [data-in] .mg-r3 *{animation-delay:2.2s}
-@keyframes mgFill{0%,10%{transform:scale(0)}20%,86%{transform:scale(1)}96%,100%{transform:scale(0)}}
-@keyframes mgCheck{0%,18%{stroke-dashoffset:1}30%,86%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:1}}
-
-html:not(.reduce) [data-in] .mg-window{animation:mgWindow 9s var(--ease) infinite}
-html:not(.reduce) [data-in] .mg-sun{animation:mgSun 9s linear infinite}
-@keyframes mgWindow{0%,26%{transform:scaleX(.34)}34%,60%{transform:scaleX(.67)}68%,92%{transform:scaleX(1)}100%{transform:scaleX(.34)}}
-@keyframes mgSun{from{transform:translateX(0)}to{transform:translateX(208px)}}
-
-html:not(.reduce) [data-in] .mg-cell{animation:mgCell 6s ease infinite backwards}
-html:not(.reduce) [data-in] .mg-scan{animation:mgScan 6s var(--ease) infinite}
-@keyframes mgCell{0%{fill:var(--mg-line)}8%,84%{fill:var(--amber)}96%,100%{fill:var(--mg-line)}}
-@keyframes mgScan{0%,100%{transform:translateY(0)}50%{transform:translateY(78px)}}
-html:not(.reduce) [data-in] .mg-c2{animation-delay:0.22s}
-html:not(.reduce) [data-in] .mg-c3{animation-delay:0.44s}
-html:not(.reduce) [data-in] .mg-c4{animation-delay:0.66s}
-html:not(.reduce) [data-in] .mg-c5{animation-delay:0.88s}
-html:not(.reduce) [data-in] .mg-c6{animation-delay:1.10s}
-html:not(.reduce) [data-in] .mg-c7{animation-delay:1.32s}
-html:not(.reduce) [data-in] .mg-c8{animation-delay:1.54s}
-html:not(.reduce) [data-in] .mg-c9{animation-delay:1.76s}
-html:not(.reduce) [data-in] .mg-c10{animation-delay:1.98s}
-html:not(.reduce) [data-in] .mg-c11{animation-delay:2.20s}
-html:not(.reduce) [data-in] .mg-c12{animation-delay:2.42s}
-
-html:not(.reduce) [data-in] .mg-env{animation:mgEnv 3s var(--ease) infinite}
-html:not(.reduce) [data-in] .mg-badge{animation:mgBadge 6s var(--ease) infinite backwards}
-html:not(.reduce) [data-in] .mg-day{animation:mgCell 6s ease infinite backwards}
-@keyframes mgEnv{0%,64%,100%{transform:none}74%{transform:translateY(-5px)}84%{transform:none}}
-@keyframes mgBadge{0%,30%{transform:scale(0)}40%,86%{transform:scale(1)}96%,100%{transform:scale(0)}}
-html:not(.reduce) [data-in] .mg-d2{animation-delay:0.25s}
-html:not(.reduce) [data-in] .mg-d3{animation-delay:0.50s}
-html:not(.reduce) [data-in] .mg-d4{animation-delay:0.75s}
-html:not(.reduce) [data-in] .mg-d5{animation-delay:1.00s}
-html:not(.reduce) [data-in] .mg-d6{animation-delay:1.25s}
-html:not(.reduce) [data-in] .mg-d7{animation-delay:1.50s}
-html:not(.reduce) [data-in] .mg-d8{animation-delay:1.75s}
-html:not(.reduce) [data-in] .mg-d9{animation-delay:2.00s}
-html:not(.reduce) [data-in] .mg-d10{animation-delay:2.25s}
-
-html:not(.reduce) [data-in] .mg-track{animation:mgTrack 6s var(--ease) infinite}
-html:not(.reduce) [data-in] .mg-n1{animation:mgN1 6s ease infinite}
-html:not(.reduce) [data-in] .mg-n2{animation:mgN2 6s ease infinite}
-html:not(.reduce) [data-in] .mg-n3{animation:mgN3 6s ease infinite}
-html:not(.reduce) [data-in] .mg-b1{animation:mgB1 6s var(--ease) infinite}
-html:not(.reduce) [data-in] .mg-b2{animation:mgB2 6s var(--ease) infinite}
-html:not(.reduce) [data-in] .mg-b3{animation:mgB3 6s var(--ease) infinite}
-@keyframes mgTrack{0%,6%{transform:scaleX(0)}62%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-@keyframes mgN1{0%{opacity:0}6%,90%{opacity:1}100%{opacity:0}}
-@keyframes mgN2{0%,32%{opacity:0}36%,90%{opacity:1}100%{opacity:0}}
-@keyframes mgN3{0%,60%{opacity:0}64%,90%{opacity:1}100%{opacity:0}}
-@keyframes mgB1{0%,8%{transform:scaleX(0)}34%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-@keyframes mgB2{0%,24%{transform:scaleX(0)}50%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-@keyframes mgB3{0%,40%{transform:scaleX(0)}66%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-
 /* Booking form: a real two step flow */
 .bk-progress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
 .bk-progress li{position:relative;display:flex;align-items:center;gap:8px;padding-top:14px;font-size:14px;font-weight:700;color:var(--on-ink-muted)}
@@ -849,9 +756,6 @@ html:not(.reduce) .bk-step:not([hidden]){animation:loadIn .5s var(--ease)}
 .model-chips li{background:var(--tile-hi)}
 .stage-n{color:#3A3F62}
 @media (max-width:600px){
-  .cap{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);column-gap:14px;align-content:center;padding:12px 14px 12px 12px}
-  .cap .mg{grid-row:1 / span 3;align-self:center;margin:0}
-  .cap-title,.cap-line,.cap .dc-open{margin-inline:0}
   .cap-title{font-size:1.02rem}
   .cap-line{font-size:14px}
   .cap .dc-open{padding-top:8px;font-size:14px}

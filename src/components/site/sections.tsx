@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { site, stats } from "@/lib/content";
-import { IconLine, Photo, Rise, SectionHead, delay } from "./bits";
+import { Photo, Rise, SectionHead, delay } from "./bits";
 import DetailCard from "./DetailCard";
-import { Graphic, type GraphicName } from "./graphics";
 import { Icon, type IconName } from "./icons";
 import { CountUp } from "./motion";
 
@@ -142,11 +141,12 @@ export function Model() {
 
 type Capability = {
   key: string;
-  graphic: GraphicName;
+  icon: IconName;
+  /** The service page this tile opens. */
+  href: string;
   title: string;
   line: string;
   items: { icon: IconName; text: string }[];
-  link?: { href: string; label: string };
 };
 
 const sides: { title: string; tag: string; caps: Capability[] }[] = [
@@ -156,7 +156,8 @@ const sides: { title: string; tag: string; caps: Capability[] }[] = [
     caps: [
       {
         key: "chat",
-        graphic: "chat",
+        icon: "chat",
+        href: "/services/outsourced-customer-support",
         title: "Live chat, email, and voice",
         line: "Your customers get a clear answer on the channel they chose.",
         items: [
@@ -166,14 +167,16 @@ const sides: { title: string; tag: string; caps: Capability[] }[] = [
       },
       {
         key: "tickets",
-        graphic: "tickets",
+        icon: "ticket",
+        href: "/services/outsourced-customer-support",
         title: "Tickets and escalations",
         line: "Every request is logged, followed up, and closed or escalated.",
         items: [{ icon: "ticket", text: "Ticket management, follow ups, and escalations" }],
       },
       {
         key: "coverage",
-        graphic: "coverage",
+        icon: "clock",
+        href: "/services/outsourced-customer-support",
         title: "Coverage on your hours",
         line: "Business hours, extended hours, or round the clock, in your time zone.",
         items: [
@@ -181,7 +184,6 @@ const sides: { title: string; tag: string; caps: Capability[] }[] = [
           { icon: "calendar", text: "Extended hours" },
           { icon: "globe", text: "Round the clock" },
         ],
-        link: { href: "/services#coverage", label: "See how coverage hours work" },
       },
     ],
   },
@@ -191,7 +193,8 @@ const sides: { title: string; tag: string; caps: Capability[] }[] = [
     caps: [
       {
         key: "crm",
-        graphic: "crm",
+        icon: "database",
+        href: "/services/virtual-assistant-services",
         title: "CRM and sales admin",
         line: "Clean records, and leads that get followed up on time.",
         items: [
@@ -201,7 +204,8 @@ const sides: { title: string; tag: string; caps: Capability[] }[] = [
       },
       {
         key: "inbox",
-        graphic: "inbox",
+        icon: "calendar",
+        href: "/services/virtual-assistant-services",
         title: "Inbox, calendar, and admin",
         line: "Inboxes under control, meetings booked, and admin tasks done.",
         items: [
@@ -211,7 +215,8 @@ const sides: { title: string; tag: string; caps: Capability[] }[] = [
       },
       {
         key: "flow",
-        graphic: "flow",
+        icon: "clipboard",
+        href: "/services/back-office-operations",
         title: "Projects and operations",
         line: "Projects tracked, workflows documented, and reports on time.",
         items: [
@@ -224,7 +229,6 @@ const sides: { title: string; tag: string; caps: Capability[] }[] = [
   },
 ];
 
-const included = ["Recruitment and training", "Scheduling and supervision", "Quality assurance", "Weekly performance updates"];
 
 /** The two service lines as a deck of tiles. Each tile animates what the work looks like and opens a card with the detail. */
 export function Services() {
@@ -234,7 +238,7 @@ export function Services() {
         <SectionHead
           id="services-title"
           title="What we take off your plate"
-          lede="Start with the side that hurts most. Add the other when you are ready. Open any tile to see what is included."
+          lede="Start with the side that hurts most. Add the other when you are ready. Every team comes with recruitment, training, supervision, quality assurance, and weekly reporting."
         />
         {sides.map((side) => (
           <div className="deck" key={side.title}>
@@ -244,47 +248,22 @@ export function Services() {
             </div>
             <div className="deck-grid">
               {side.caps.map((c, i) => (
-                <DetailCard
-                  key={c.key}
-                  className="cap"
-                  style={delay(i * 90)}
-                  eyebrow={side.title}
-                  title={c.title}
-                  tile={
-                    <>
-                      <Graphic name={c.graphic} />
-                      <h4 className="cap-title">{c.title}</h4>
-                      <p className="cap-line">{c.line}</p>
-                    </>
-                  }
-                >
-                  <p className="modal-lede">{c.line}</p>
-                  <ul className="plain il-list">
+                <Link key={c.key} className="tile cap" href={c.href} data-reveal="" style={delay(i * 90)}>
+                  <span className="cap-ico" aria-hidden="true">
+                    <Icon name={c.icon} size={24} />
+                  </span>
+                  <h4 className="cap-title">{c.title}</h4>
+                  <p className="cap-line">{c.line}</p>
+                  <ul className="plain cap-tasks">
                     {c.items.map((it) => (
-                      <IconLine key={it.text} icon={it.icon}>
-                        {it.text}
-                      </IconLine>
+                      <li key={it.text}>{it.text}</li>
                     ))}
                   </ul>
-                  <div className="modal-panel">
-                    <h3>Every team comes with</h3>
-                    <ul className="plain ticks ticks--two">
-                      {included.map((x) => (
-                        <li key={x}>{x}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="actions">
-                    <Link className="btn btn--amber" href="/contact">
-                      Book a 15 minute consultation
-                    </Link>
-                    {c.link ? (
-                      <Link className="btn btn--ghost" href={c.link.href}>
-                        {c.link.label}
-                      </Link>
-                    ) : null}
-                  </div>
-                </DetailCard>
+                  <span className="cap-more">
+                    See the service
+                    <Icon name="arrow" size={18} />
+                  </span>
+                </Link>
               ))}
             </div>
           </div>
