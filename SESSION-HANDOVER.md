@@ -1,6 +1,6 @@
 # Session handover
 
-Last updated: 2026-11-22. Read this first, then CLAUDE.md and README.md.
+Last updated: 2026-12-01. Read this first, then CLAUDE.md and README.md.
 
 ## Where things stand
 
@@ -173,3 +173,13 @@ Admin, Team (`/admin/team`, in the nav) lists every Firebase Auth user and lets 
 - `src/components/site/OpsStory.tsx` + `.ops*` CSS at the end of globals.css. Four autoplay scenes (brief, team, live queue, weekly report), step tabs clickable, progress bar onAnimationEnd drives autoplay, paused off screen/hover, reduced motion shows finished frames.
 - On home it replaced `<Model />` (still on /how-it-works and service pages); also on /how-it-works above the Timeline.
 - Report scene is labelled "Example"; no invented performance numbers anywhere in it.
+
+## 2026-12-01: client Blog 3 published (LIVE, main e362e60)
+
+- Post: https://imperiumsolutionsinc.com/blog/customer-service-outsourcing-philippines, data in `src/lib/blog/philippinesPost.ts`, registered first in `posts.ts`; `/blog` modified bumped to 2026-12-01 in `src/lib/seo/pages.ts`.
+- Source: client draft `C:\Users\Lee\private-keys\Blog 3.docx` (client drafts can land there, not only in Downloads). Text kept word for word; changes: shorter title, internal links (3 service pages, offshore page, how-it-works, results, the other 3 posts), Upwork proof line, "Days 1 to 30" headings (no dashes), closing CTA block instead of the bare URL. Hero photo `about.webp`.
+- Four tables (tasks, illustrative cost at 40 h/week, direct vs managed, risks), 8 FAQs (FAQPage schema). Cost figures checked (rate x 2,080 / 12) and published with the client's "illustrative, not Imperium pricing" disclaimer.
+- Verified live: 200, canonical, sitemap lastmod 2026-12-01, listed on /blog, screenshot clean, 0 em dashes.
+- Blog now has 5 posts. Blog 2 (cost post) was already live from 2026-11-30.
+- Open: request indexing in Search Console for the new URL.
+- Open: uncommitted edits in the main checkout (`globals.css` contact-card styles, `Contact.tsx` "On the call we cover" label), dated 2026-11-30 16:28, origin unknown. Left untouched; confirm with Lee before shipping or discarding. Build in a worktree meanwhile (a node_modules junction breaks Turbopack, run `npm ci` in the worktree). The folder `../wt-blog3` could not be deleted (file lock); delete it by hand.
