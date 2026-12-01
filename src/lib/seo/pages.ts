@@ -157,7 +157,7 @@ export const seoPages: Record<SeoPath, SeoPage> = {
     schemaType: "CollectionPage",
     changeFrequency: "weekly",
     priority: 0.7,
-    modified: "2026-11-30",
+    modified: "2026-12-01",
   },
   "/offshore-staffing-philippines": {
     path: "/offshore-staffing-philippines",

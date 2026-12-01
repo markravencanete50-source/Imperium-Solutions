@@ -5,6 +5,7 @@
 
 import { hireOffshoreTeamPost, offshoreVsNearshorePost } from "./offshorePosts";
 import { supportCostPost } from "./costPost";
+import { philippinesSupportPost } from "./philippinesPost";
 
 /** Inline text: plain, bold, or an internal or external link. */
 export type Inline = string | { b: string } | { text: string; href: string };
@@ -41,6 +42,7 @@ export type Post = {
 };
 
 export const posts: Post[] = [
+  philippinesSupportPost,
   supportCostPost,
   hireOffshoreTeamPost,
   offshoreVsNearshorePost,
