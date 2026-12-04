@@ -83,6 +83,20 @@ export default function Footer() {
                 <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
               </li>
               <li>
+                <a href={site.phoneHref}>{site.phone}</a>
+              </li>
+              <li>
+                <address className="foot-address">
+                  {site.address.street}, {site.address.city}, {site.address.postalCode} {site.address.region},{" "}
+                  {site.address.countryName}
+                </address>
+              </li>
+              <li>
+                <a href={site.mapsUrl} target="_blank" rel="noopener">
+                  View on Google Maps
+                </a>
+              </li>
+              <li>
                 <Link href="/contact">Book a 15 minute consultation</Link>
               </li>
               <li>

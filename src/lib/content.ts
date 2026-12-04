@@ -13,8 +13,21 @@ export const site = {
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@example.com",
   careersEmail: process.env.NEXT_PUBLIC_CAREERS_EMAIL || "careers@example.com",
   copyrightYear: 2026,
-  teamCity: "Manila",
+  // Must match the Google Business Profile exactly (name, address, phone). Checked 4 December 2026.
+  teamCity: "Cagayan de Oro",
   teamZone: "Asia/Manila",
+  address: {
+    street: "Block 21 Lot 22, Xavier Heights",
+    city: "Cagayan de Oro City",
+    region: "Misamis Oriental",
+    postalCode: "9000",
+    country: "PH",
+    countryName: "Philippines",
+  },
+  phone: "+63 915 397 2115",
+  phoneHref: "tel:+639153972115",
+  geo: { lat: 8.4738521, lng: 124.6519295 },
+  mapsUrl: "https://maps.google.com/?cid=5803618013674949754",
 };
 
 export const nav = [

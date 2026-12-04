@@ -10,6 +10,18 @@ import { postWordCount, posts, type Post } from "@/lib/blog/posts";
 export type JsonLdNode = { "@type": string; "@id"?: string; [key: string]: unknown };
 export type JsonLdGraph = { "@context": "https://schema.org"; "@graph": JsonLdNode[] };
 
+function postalAddress(): JsonLdNode {
+  const a = site.address;
+  return {
+    "@type": "PostalAddress",
+    streetAddress: a.street,
+    addressLocality: a.city,
+    addressRegion: a.region,
+    postalCode: a.postalCode,
+    addressCountry: a.country,
+  };
+}
+
 export function organizationNode(): JsonLdNode {
   return {
     "@type": "Organization",
@@ -20,9 +32,16 @@ export function organizationNode(): JsonLdNode {
     logo: { "@type": "ImageObject", url: logoUrl, width: 512, height: 512 },
     description: site.description,
     numberOfEmployees: { "@type": "QuantitativeValue", minValue: 11, maxValue: 50 },
-    // Where the team works. City and country only: no street address is published on the site.
-    address: { "@type": "PostalAddress", addressLocality: site.teamCity, addressCountry: "PH" },
-    location: { "@type": "Place", name: `${site.teamCity}, Philippines`, address: { "@type": "PostalAddress", addressLocality: site.teamCity, addressCountry: "PH" } },
+    // Same name, address and phone as the Google Business Profile, and shown in the site footer.
+    address: postalAddress(),
+    location: {
+      "@type": "Place",
+      name: `${site.address.city}, ${site.address.countryName}`,
+      address: postalAddress(),
+      geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
+      hasMap: site.mapsUrl,
+    },
+    telephone: site.phone,
     areaServed: [
       { "@type": "Country", name: "United States" },
       { "@type": "Country", name: "United Kingdom" },
@@ -41,7 +60,7 @@ export function organizationNode(): JsonLdNode {
       ? {
           email: publicEmail,
           contactPoint: [
-            { "@type": "ContactPoint", contactType: "customer support", email: publicEmail, availableLanguage: "English" },
+            { "@type": "ContactPoint", contactType: "customer support", email: publicEmail, telephone: site.phone, availableLanguage: "English" },
           ],
         }
       : {}),

@@ -18,7 +18,7 @@ export const ids = {
 export const publicEmail = site.contactEmail.endsWith("@example.com") ? undefined : site.contactEmail;
 
 /** Real public profiles only. Add a profile here once it exists and is linked on the site. */
-export const sameAs: string[] = [site.upworkUrl];
+export const sameAs: string[] = [site.upworkUrl, site.mapsUrl];
 
 /** Social sharing card, see src/app/og.png/route.tsx. */
 export const ogImageUrl = `${ORIGIN}/og.png`;
