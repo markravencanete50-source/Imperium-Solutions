@@ -6,9 +6,10 @@
 import { hireOffshoreTeamPost, offshoreVsNearshorePost } from "./offshorePosts";
 import { supportCostPost } from "./costPost";
 import { philippinesSupportPost } from "./philippinesPost";
+import { bestCompaniesPost } from "./bestCompaniesPost";
 
-/** Inline text: plain, bold, or an internal or external link. */
-export type Inline = string | { b: string } | { text: string; href: string };
+/** Inline text: plain, bold, or an internal or external link. `nofollow` marks links to other companies. */
+export type Inline = string | { b: string } | { text: string; href: string; nofollow?: boolean };
 
 export type Block =
   | { type: "p"; text: Inline[] }
@@ -42,6 +43,7 @@ export type Post = {
 };
 
 export const posts: Post[] = [
+  bestCompaniesPost,
   philippinesSupportPost,
   supportCostPost,
   hireOffshoreTeamPost,

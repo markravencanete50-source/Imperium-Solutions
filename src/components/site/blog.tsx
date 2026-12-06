@@ -19,7 +19,7 @@ function Text({ parts }: { parts: Inline[] }) {
           );
         }
         return (
-          <a key={i} href={p.href} target="_blank" rel="noopener">
+          <a key={i} href={p.href} target="_blank" rel={p.nofollow ? "nofollow noopener" : "noopener"}>
             {p.text}
           </a>
         );
