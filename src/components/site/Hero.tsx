@@ -20,7 +20,7 @@ export default function Hero({ children }: { children?: ReactNode }) {
             Offshore teams in the Philippines
           </p>
           <h1 id="hero-title" data-load="" style={d(0.1)}>
-            Managed customer support <span className="hl">and back office teams</span>
+            Managed customer support, VA, <span className="hl">and back office teams</span>
           </h1>
           <p className="lede" data-load="" style={d(0.2)}>
             An{" "}

@@ -11,15 +11,18 @@ const h3 = (text: string): Block => ({ type: "h3", text });
 
 export const supportCostPost: Post = {
   slug: "customer-support-outsourcing-cost",
-  title: "How Much Does Customer Support Outsourcing Cost in 2026?",
+  title: "Customer Service Outsourcing Cost and Pricing in 2026",
   description:
-    "Illustrative customer support outsourcing costs run from $5 to $35+ an hour by service type. See what drives the cost, a cost comparison, and how to find ROI.",
+    "Customer service outsourcing pricing runs from about $5 to $35+ an hour by service type. See what drives the cost, an in-house comparison, and how to find ROI.",
   excerpt:
     "A complete guide for growing businesses: illustrative hourly ranges, an in-house vs outsourced cost comparison, the hidden costs of hiring, pricing models, and how to work out ROI.",
   published: "2026-11-30",
-  updated: "2026-11-30",
+  updated: "2026-12-06",
   section: "Customer support",
   keywords: [
+    "customer service outsourcing cost",
+    "customer service outsourcing pricing",
+    "how much does it cost to outsource customer service",
     "customer support outsourcing cost",
     "outsourced customer support pricing",
     "cost to outsource customer support to the Philippines",
@@ -42,6 +45,7 @@ export const supportCostPost: Post = {
       " can provide an alternative to building an entire department internally."
     ),
     p("But how much does customer support outsourcing actually cost, and how do you determine whether it makes financial sense for your business?"),
+    p("This guide covers customer service outsourcing pricing in 2026: illustrative hourly ranges, what drives the cost, and how to compare it with hiring in-house."),
 
     h2("how-much-does-it-cost", "How much does customer support outsourcing cost?"),
     p("Customer support outsourcing costs depend on the provider's location, service complexity, coverage requirements, staffing model, and level of operational management."),

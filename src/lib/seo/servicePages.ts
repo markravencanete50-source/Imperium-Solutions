@@ -32,23 +32,24 @@ export const servicePages: ServicePage[] = [
   {
     slug: "outsourced-customer-support",
     serviceId: "customer-support",
-    title: "Outsourced Customer Support in the Philippines",
+    title: "Customer Support Outsourcing in the Philippines",
     crumb: "Customer support",
-    h1: "Outsourced customer support from the Philippines",
-    lede: "Live chat, email, and voice support run by a managed team on your hours. Business hours, extended hours, or round the clock.",
+    h1: "Customer and technical support outsourcing in the Philippines",
+    lede: "Live chat, email, voice, and tier 1 technical support for SaaS, ecommerce, and fintech companies, run by a managed team on your hours. Business hours, extended hours, or round the clock.",
     description:
-      "Outsourced customer support from a Top Rated offshore team in the Philippines: live chat, email, voice, and tickets, managed for you on US or UK hours.",
+      "Customer and technical support outsourcing from a Top Rated agency in the Philippines: live chat, email, voice, and SaaS support, managed on your hours.",
     serviceType: "Customer support outsourcing",
-    modified: "2026-11-30",
+    modified: "2026-12-06",
     image: { css: "var(--img-front)", alt: "A support headset with a microphone beside a laptop in a home office" },
     answer: [
-      "Imperium Solutions runs outsourced customer support teams from the Philippines for US, UK, and international businesses.",
+      "Imperium Solutions is a customer support outsourcing agency in the Philippines that runs managed support teams for SaaS, ecommerce, fintech, and other US, UK, and international businesses.",
       "The team answers live chat, email, and voice, manages tickets, and escalates what needs you, while Imperium handles hiring, training, scheduling, supervision, and quality checks.",
     ],
     included: [
       { icon: "chat", lead: "Live chat, email, and voice.", text: "Customers get a clear answer on the channel they chose." },
       { icon: "users", lead: "Inquiries, onboarding, and account help.", text: "New customers get set up, and existing ones get unstuck." },
       { icon: "ticket", lead: "Ticket management and follow ups.", text: "Every request is logged, followed up, and closed." },
+      { icon: "database", lead: "Tier 1 technical support.", text: "Basic troubleshooting, login and account access issues, and how-to questions, with bugs passed to your engineers with steps to reproduce." },
       { icon: "shield", lead: "Escalations.", text: "Issues that need your team reach the right person with the context attached." },
       { icon: "clock", lead: "Coverage on your hours.", text: "Business hours, extended hours, or round the clock, for US Eastern, Central, Pacific, or UK time." },
     ],
@@ -62,6 +63,14 @@ export const servicePages: ServicePage[] = [
       {
         q: "What does outsourced customer support include?",
         a: "Live chat, email, and voice support, customer inquiries, onboarding and account help, ticket management, follow ups, and escalations. Imperium also recruits, trains, schedules, and supervises the team and reports on performance every week.",
+      },
+      {
+        q: "Do you offer SaaS customer support outsourcing?",
+        a: "Yes. SaaS is one of the industries we support most. The team handles product questions, onboarding, account and billing help, and tier 1 technical support inside your help desk, and escalates bugs and complex technical issues to your team with the context attached.",
+      },
+      {
+        q: "Is Imperium a customer support agency in the Philippines?",
+        a: "Yes. Imperium Solutions is a managed outsourcing agency based in Cagayan de Oro, Philippines, and one of the Top Rated agencies in the Philippines on Upwork, with 100% Job Success across 27 jobs.",
       },
       {
         q: "Can the support team cover nights and weekends?",
@@ -92,17 +101,17 @@ export const servicePages: ServicePage[] = [
   {
     slug: "virtual-assistant-services",
     serviceId: "virtual-assistance",
-    title: "Virtual Assistant Services from the Philippines",
+    title: "Virtual Assistant Agency in the Philippines",
     crumb: "Virtual assistance",
-    h1: "Virtual assistant services from the Philippines",
+    h1: "A managed virtual assistant agency in the Philippines",
     lede: "Inbox, calendar, CRM, sales admin, and executive assistance, handled by managed virtual assistants who work on your hours.",
     description:
-      "Managed virtual assistant services from a Top Rated agency in the Philippines: inbox, calendar, CRM, lead follow ups, and executive assistance on your hours.",
+      "Imperium is a Top Rated VA agency in the Philippines on Upwork. Managed virtual assistants for inbox, calendar, CRM, lead follow ups, and executive support.",
     serviceType: "Virtual assistant and administrative support",
-    modified: "2026-11-30",
+    modified: "2026-12-06",
     image: { css: "var(--img-back)", alt: "Hands typing on a laptop at a desk by a window" },
     answer: [
-      "Imperium Solutions provides managed virtual assistants from the Philippines for business owners, executives, and sales teams.",
+      "Imperium Solutions is a virtual assistant agency in the Philippines that provides managed VAs for business owners, executives, and sales teams.",
       "They manage inboxes and calendars, keep the CRM clean, follow up on leads, and handle admin work, and Imperium trains, supervises, and quality checks them so you are not managing a freelancer.",
     ],
     included: [
@@ -127,8 +136,16 @@ export const servicePages: ServicePage[] = [
         a: "A freelancer is one person you find, train, and check yourself. An Imperium virtual assistant comes with recruitment, training, scheduling, supervision, quality assurance, and weekly reporting.",
       },
       {
+        q: "How do I choose a trusted VA agency in the Philippines?",
+        a: "Check what you can verify: public client reviews and a job success record, a real business address, how the agency recruits and trains, who supervises the assistant, and what reporting you get. Imperium is one of the Top Rated agencies in the Philippines on Upwork, with 100% Job Success across 27 jobs and every review public.",
+      },
+      {
+        q: "What is the best VA agency in the Philippines?",
+        a: "The best VA agency is the one that fits your tasks, hours, and budget and can show a record you can check. If you want an assistant who is recruited, trained, and supervised for you rather than a freelancer you manage yourself, look for a managed VA agency with public reviews.",
+      },
+      {
         q: "Will my virtual assistant work in my time zone?",
-        a: "Yes. The assistant works the hours you set, for US Eastern, Central, or Pacific time or the United Kingdom, and Imperium handles the scheduling.",
+        a: "Yes. The assistant works the hours you set, for US, UK, Australian, or New Zealand time, and Imperium handles the scheduling.",
       },
       {
         q: "How much does a virtual assistant cost?",
@@ -136,8 +153,8 @@ export const servicePages: ServicePage[] = [
       },
     ],
     related: [
+      { href: "/blog/best-va-agencies-philippines", title: "Best VA agencies in the Philippines", text: "Nine options compared, and how to choose one you can trust." },
       { href: "/services/back-office-operations", title: "Back office and operations", text: "Project tracking, workflows, documentation, and reporting." },
-      { href: "/offshore-staffing-philippines", title: "Offshore staffing in the Philippines", text: "Why businesses choose a managed offshore team." },
     ],
   },
   {

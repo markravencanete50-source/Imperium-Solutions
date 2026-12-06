@@ -36,11 +36,11 @@ export type SeoPage = {
 export const seoPages: Record<SeoPath, SeoPage> = {
   "/": {
     path: "/",
-    title: "Offshore Support and Back Office Teams in the Philippines",
+    title: "Outsourcing and VA Agency in the Philippines",
     crumb: "Home",
     description:
-      "Imperium Solutions is a Top Rated offshore agency in the Philippines running managed customer support, virtual assistant, and back office teams on your hours.",
-    modified: "2026-11-30",
+      "Imperium Solutions is a Top Rated outsourcing and VA agency in the Philippines running managed customer support, virtual assistant, and back office teams.",
+    modified: "2026-12-06",
     schemaType: "WebPage",
     changeFrequency: "weekly",
     priority: 1,

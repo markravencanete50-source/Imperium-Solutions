@@ -93,7 +93,7 @@ export const bestCompaniesPost: Post = {
       type: "ul",
       items: [
         [{ text: "Managed customer service and support", href: "/services/outsourced-customer-support" }],
-        ["SaaS customer support"],
+        [{ text: "SaaS customer support", href: "/blog/signs-saas-company-needs-outsourced-customer-support" }],
         ["Email and live chat support"],
         ["Customer onboarding assistance"],
         [{ text: "Back-office operations", href: "/services/back-office-operations" }],

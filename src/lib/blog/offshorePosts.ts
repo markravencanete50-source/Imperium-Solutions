@@ -11,12 +11,14 @@ export const hireOffshoreTeamPost: Post = {
   description:
     "To hire an offshore team in the Philippines, define the work, pick a model, check the agency's record, and plan a 90 day launch. Here are all seven steps.",
   excerpt:
-    "A practical guide for US and UK businesses: what to decide before you hire, how to check an offshore agency, and what the first 90 days should look like.",
+    "A practical guide for US, UK, Australian, and New Zealand businesses: what to decide before you hire, how to check an offshore agency, and what the first 90 days should look like.",
   published: "2026-11-30",
-  updated: "2026-11-30",
+  updated: "2026-12-06",
   section: "Offshore staffing",
   keywords: [
     "hire offshore team Philippines",
+    "hire offshore staff Philippines Australia",
+    "hire offshore staff Philippines New Zealand",
     "offshore staffing Philippines",
     "offshore agency",
     "outsourcing to the Philippines",
@@ -171,6 +173,31 @@ export const hireOffshoreTeamPost: Post = {
       ],
     },
 
+    { type: "h2", id: "australia-new-zealand", text: "Hiring offshore staff from the Philippines for an Australian or New Zealand business" },
+    {
+      type: "p",
+      text: [
+        "The steps above apply in Australia and New Zealand too, and the time zones work in your favour. The Philippines is 2 to 3 hours behind Sydney and Melbourne and 4 to 5 hours behind Auckland, depending on daylight saving, so a team can work your normal business day without overnight shifts.",
+      ],
+    },
+    {
+      type: "ul",
+      items: [
+        ["Set the shift in your local time and let the agency handle the scheduling, including daylight saving changes"],
+        ["Agree the communication tools and response times you expect, the same as for an in-house hire"],
+        ["Confirm how customer and employee data is handled, so the arrangement meets your obligations under the Australian Privacy Act 1988 or the New Zealand Privacy Act 2020"],
+        ["Ask whether the agency already supports clients in your region and how it handles public holidays in both countries"],
+      ],
+    },
+    {
+      type: "p",
+      text: [
+        "A managed ",
+        { text: "offshore staffing agency in the Philippines", href: "/offshore-staffing-philippines" },
+        " recruits, trains, and supervises the team, so you do not need to set up a local entity or manage payroll in the Philippines.",
+      ],
+    },
+
     { type: "h2", id: "mistakes-to-avoid", text: "Common mistakes when hiring offshore" },
     {
       type: "ul",
@@ -212,6 +239,10 @@ export const hireOffshoreTeamPost: Post = {
     },
   ],
   faq: [
+    {
+      q: "How do I hire offshore staff from the Philippines for an Australian or New Zealand business?",
+      a: "Follow the same steps: define the work, choose a model, check the agency's public record, and plan a 90 day launch. The Philippines is only 2 to 5 hours behind Australia and New Zealand, so the team can work your business day. Confirm data handling meets the Australian or New Zealand Privacy Act.",
+    },
     {
       q: "How do I hire an offshore team in the Philippines?",
       a: "Define the work to hand over, choose between a freelancer, a staffing firm, or a managed team, check the agency's public record, agree coverage hours and service standards, prepare access and documentation, and plan a 90 day launch.",

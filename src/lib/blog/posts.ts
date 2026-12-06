@@ -7,6 +7,7 @@ import { hireOffshoreTeamPost, offshoreVsNearshorePost } from "./offshorePosts";
 import { supportCostPost } from "./costPost";
 import { philippinesSupportPost } from "./philippinesPost";
 import { bestCompaniesPost } from "./bestCompaniesPost";
+import { vaAgenciesPost } from "./vaAgenciesPost";
 
 /** Inline text: plain, bold, or an internal or external link. `nofollow` marks links to other companies. */
 export type Inline = string | { b: string } | { text: string; href: string; nofollow?: boolean };
@@ -43,6 +44,7 @@ export type Post = {
 };
 
 export const posts: Post[] = [
+  vaAgenciesPost,
   bestCompaniesPost,
   philippinesSupportPost,
   supportCostPost,
@@ -50,13 +52,13 @@ export const posts: Post[] = [
   offshoreVsNearshorePost,
   {
     slug: "signs-saas-company-needs-outsourced-customer-support",
-    title: "7 Signs Your SaaS Company Needs Outsourced Customer Support",
+    title: "SaaS Customer Support Outsourcing: 7 Signs You Need It",
     description:
-      "Ticket backlogs, after hours inquiries, and founders answering routine tickets are signs a SaaS company needs outsourced customer support. Here are all seven.",
+      "SaaS customer support outsourcing makes sense when ticket backlogs, after hours inquiries, and founders on routine tickets pile up. Here are all seven signs.",
     excerpt:
       "Growth brings more customers and more support work. Here is how to tell when an outsourced support team makes sense, and how to start without handing over everything.",
     published: "2026-11-26",
-    updated: "2026-11-30",
+    updated: "2026-12-06",
     section: "Customer support",
     keywords: [
       "SaaS customer support outsourcing",
