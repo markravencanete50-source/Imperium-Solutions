@@ -35,7 +35,7 @@ export const servicePages: ServicePage[] = [
     title: "Customer Support Outsourcing in the Philippines",
     crumb: "Customer support",
     h1: "Customer and technical support outsourcing in the Philippines",
-    lede: "Live chat, email, voice, and tier 1 technical support for SaaS, ecommerce, and fintech companies, run by a managed team on your hours. Business hours, extended hours, or round the clock.",
+    lede: "Live chat, email, voice, and tier 1 and tier 2 technical support for SaaS, ecommerce, and fintech companies, run by a managed team on your hours. Business hours, extended hours, or round the clock.",
     description:
       "Customer and technical support outsourcing from a Top Rated agency in the Philippines: live chat, email, voice, and SaaS support, managed on your hours.",
     serviceType: "Customer support outsourcing",
@@ -49,7 +49,7 @@ export const servicePages: ServicePage[] = [
       { icon: "chat", lead: "Live chat, email, and voice.", text: "Customers get a clear answer on the channel they chose." },
       { icon: "users", lead: "Inquiries, onboarding, and account help.", text: "New customers get set up, and existing ones get unstuck." },
       { icon: "ticket", lead: "Ticket management and follow ups.", text: "Every request is logged, followed up, and closed." },
-      { icon: "database", lead: "Tier 1 technical support.", text: "Basic troubleshooting, login and account access issues, and how-to questions, with bugs passed to your engineers with steps to reproduce." },
+      { icon: "database", lead: "Tier 1 and tier 2 technical support.", text: "Tier 1 covers login and account access, how-to questions, and basic troubleshooting. Tier 2 goes deeper: reproducing issues, checking settings and integrations, and resolving known problems, with true bugs passed to your engineers with steps to reproduce." },
       { icon: "shield", lead: "Escalations.", text: "Issues that need your team reach the right person with the context attached." },
       { icon: "clock", lead: "Coverage on your hours.", text: "Business hours, extended hours, or round the clock, for US Eastern, Central, Pacific, or UK time." },
     ],
@@ -66,7 +66,11 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: "Do you offer SaaS customer support outsourcing?",
-        a: "Yes. SaaS is one of the industries we support most. The team handles product questions, onboarding, account and billing help, and tier 1 technical support inside your help desk, and escalates bugs and complex technical issues to your team with the context attached.",
+        a: "Yes. SaaS is one of the industries we support most. The team handles product questions, onboarding, account and billing help, and tier 1 and tier 2 technical support inside your help desk, and escalates confirmed bugs and engineering issues to your team with the context attached.",
+      },
+      {
+        q: "Do you offer tier 1 and tier 2 technical support?",
+        a: "Yes. Tier 1 covers login and account access, how-to questions, and basic troubleshooting. Tier 2 handles deeper issues: reproducing problems, checking settings and integrations, and resolving known issues. Confirmed bugs go to your engineers with steps to reproduce, so your developers only see what needs code.",
       },
       {
         q: "Is Imperium a customer support agency in the Philippines?",
