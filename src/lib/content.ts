@@ -9,6 +9,8 @@ export const site = {
     "Managed customer support, virtual assistance, and back office operations for US and international businesses.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   upworkUrl: "https://www.upwork.com/agencies/1296021528865828864/",
+  /** Official Facebook page, links back to this site (checked 2026-12-06). */
+  facebookUrl: "https://www.facebook.com/profile.php?id=61550208942537",
   // TODO: confirm the public contact and careers addresses with Imperium.
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@example.com",
   careersEmail: process.env.NEXT_PUBLIC_CAREERS_EMAIL || "careers@example.com",

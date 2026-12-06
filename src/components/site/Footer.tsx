@@ -74,6 +74,11 @@ export default function Footer() {
                   Upwork profile
                 </a>
               </li>
+              <li>
+                <a href={site.facebookUrl} target="_blank" rel="noopener">
+                  Facebook
+                </a>
+              </li>
             </ul>
           </nav>
           <div>
