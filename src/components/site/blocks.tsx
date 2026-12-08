@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { SectionHead, delay } from "./bits";
 import { Icon, type IconName } from "./icons";
+import BgImage from "./BgImage";
 
 // Layout blocks that give the long pages structure: photo splits, icon cards, comparisons, proof, a marquee.
 // Nothing here hides content before it animates; motion is a short slide or a hover response only.
@@ -25,7 +26,7 @@ export function Split({
 }) {
   return (
     <section className={`band photo-sec on-dark${flip ? " photo-sec--flip" : ""}`} aria-labelledby={id}>
-      <div className="photo-bg" role="img" aria-label={imageAlt} style={{ backgroundImage: image }} />
+      <BgImage className="photo-bg" src={image} alt={imageAlt} />
       <div className="photo-scrim" aria-hidden="true" />
       <div className="wrap">
         <div className="split-text" data-reveal="">

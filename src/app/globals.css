@@ -1,8 +1,4 @@
 :root{
-  --img-front:url("/images/front.webp");
-  --img-back:url("/images/back.webp");
-  --img-about:url("/images/about.webp");
-  --img-model:url("/images/model.webp");
   --img-h-realestate:url("/images/h-realestate.webp");
   --img-h-healthcare:url("/images/h-healthcare.webp");
   --img-h-property:url("/images/h-property.webp");
@@ -123,7 +119,7 @@ section[id]{scroll-margin-top:calc(var(--head) + 8px)}
 
 /* Hero: one photograph across the full width, an even navy overlay, type on top (no slideshow) */
 .hero{position:relative;overflow:hidden;color:#fff;background:var(--navy);--on-ink-soft:#D6E0EE;--on-ink-muted:#AFC0D6;--accent:var(--sky)}
-.hero-bg{position:absolute;inset:0;background:var(--img-model) center 40%/cover no-repeat}
+.hero-bg{position:absolute;inset:0}
 .hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,35,64,.95) 0%,rgba(12,35,64,.86) 45%,rgba(12,35,64,.5) 100%)}
 .hero-inner{position:relative;padding-block:calc(var(--head) + clamp(48px,7vw,96px)) clamp(48px,7vw,96px)}
 .hero-inner > *{max-width:40rem}
@@ -294,7 +290,7 @@ html.js:not(.reduce) [data-load]{animation:loadIn .9s var(--ease) var(--d,0s) bo
 
 /* Statement: words light up as you scroll */
 .statement{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding-block:clamp(72px,10vw,150px)}
-.st-bg{position:absolute;inset:-14% 0;background-size:cover;background-position:center;opacity:.5;will-change:transform}
+.st-bg{position:absolute;inset:-14% 0;opacity:.5;will-change:transform}
 .statement::after{content:"";position:absolute;inset:0;background:rgba(12,35,64,.72)}
 .st-text{position:relative;z-index:1;max-width:20ch;font-weight:800;font-stretch:114%;font-size:clamp(1.9rem,4.6vw,3.8rem);line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
 .st-text .amber{color:var(--accent)}
@@ -907,7 +903,7 @@ a.cap:hover{border-color:#B9CDEB}
    No floating pictures beside text. On phones the overlay is uniform and darker so every line stays readable. */
 .on-dark{--on-ink:#FFFFFF;--on-ink-soft:#DCE5F1;--on-ink-muted:#B9C8DB;--ink-line:rgba(255,255,255,.18);--accent:var(--sky);color:#fff}
 .photo-sec{position:relative;overflow:hidden;isolation:isolate;background:var(--navy)}
-.photo-bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;background-repeat:no-repeat}
+.photo-bg{position:absolute;inset:0;z-index:-2}
 .photo-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,35,64,.95) 0%,rgba(12,35,64,.86) 48%,rgba(12,35,64,.6) 100%)}
 .photo-sec--flip .photo-scrim{background:linear-gradient(270deg,rgba(12,35,64,.95) 0%,rgba(12,35,64,.86) 48%,rgba(12,35,64,.6) 100%)}
 .photo-sec--flip .split-text{margin-left:auto}

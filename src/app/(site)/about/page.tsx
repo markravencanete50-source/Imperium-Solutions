@@ -13,7 +13,7 @@ export default function Page() {
       <PageHero
         title="Your growth partner"
         lede="Imperium Solutions is a Top Rated offshore agency in the Philippines. We run customer support and back office teams for US and international businesses."
-        image="var(--img-front)"
+        image="/images/front.webp"
         imageAlt="A support headset with a microphone beside a laptop in a home office"
       />
       <Breadcrumbs path="/about" />

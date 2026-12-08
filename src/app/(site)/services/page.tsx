@@ -14,7 +14,7 @@ export default function Page() {
       <PageHero
         title="Front office and back office, managed for you"
         lede="Customer support, virtual assistance, and operations work, run by a team Imperium recruits, trains, and supervises."
-        image="var(--img-about)"
+        image="/images/about.webp"
         imageAlt="A home office desk with a monitor in front of a bay window"
       />
       <Breadcrumbs path="/services" />

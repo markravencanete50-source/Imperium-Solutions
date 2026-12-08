@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import { RelatedLinks } from "@/components/site/bits";
+import BgImage from "@/components/site/BgImage";
 import { PostBody, PostCard, PostMeta } from "@/components/site/blog";
 import { getPost, postToc, posts } from "@/lib/blog/posts";
 import { site } from "@/lib/content";
@@ -62,12 +63,7 @@ export default async function Page({ params }: Props) {
     <>
       <JsonLd data={postGraph(post)} />
       <section className="page-hero has-img post-hero photo-sec on-dark">
-        <div
-          className="photo-bg"
-          role="img"
-          aria-label={post.image.alt}
-          style={{ backgroundImage: `url("${post.image.src}")` }}
-        />
+        <BgImage className="photo-bg" src={post.image.src} alt={post.image.alt} preload />
         <div className="photo-scrim" aria-hidden="true" />
         <div className="wrap page-hero-grid">
           <div className="page-hero-text">

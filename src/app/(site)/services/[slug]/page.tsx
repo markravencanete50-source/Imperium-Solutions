@@ -14,10 +14,10 @@ import { servicePageGraph } from "@/lib/seo/schema";
 import { getServicePage, servicePagePath, servicePages } from "@/lib/seo/servicePages";
 
 // One page per service line. Copy lives in src/lib/seo/servicePages.ts.
-const splitImage: Record<string, { css: string; alt: string }> = {
-  "customer-support": { css: "var(--img-about)", alt: "A home office desk with a monitor in front of a bay window" },
-  "virtual-assistance": { css: "var(--img-front)", alt: "A support headset with a microphone beside a laptop in a home office" },
-  "project-operations": { css: "var(--img-about)", alt: "A home office desk with a monitor in front of a bay window" },
+const splitImage: Record<string, { src: string; alt: string }> = {
+  "customer-support": { src: "/images/about.webp", alt: "A home office desk with a monitor in front of a bay window" },
+  "virtual-assistance": { src: "/images/front.webp", alt: "A support headset with a microphone beside a laptop in a home office" },
+  "project-operations": { src: "/images/about.webp", alt: "A home office desk with a monitor in front of a bay window" },
 };
 
 // With cacheComponents, `dynamicParams` is not allowed, so an unknown slug is rejected with notFound().
@@ -64,7 +64,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <JsonLd data={servicePageGraph(page)} />
-      <PageHero title={page.h1} lede={page.lede} image={page.image.css} imageAlt={page.image.alt} />
+      <PageHero title={page.h1} lede={page.lede} image={page.image.src} imageAlt={page.image.alt} />
       <nav className="crumbs" aria-label="Breadcrumb">
         <div className="wrap">
           <ol className="plain">
@@ -78,7 +78,7 @@ export default async function Page({ params }: Props) {
           </ol>
         </div>
       </nav>
-      <Split id="overview" title={`${page.crumb}, managed for you`} image={splitImage[page.serviceId].css} imageAlt={splitImage[page.serviceId].alt}>
+      <Split id="overview" title={`${page.crumb}, managed for you`} image={splitImage[page.serviceId].src} imageAlt={splitImage[page.serviceId].alt}>
         <p>
           <strong>{page.answer[0]}</strong> {page.answer[1]}
         </p>

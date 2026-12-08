@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site, stats } from "@/lib/content";
 import { Rise, SectionHead, delay } from "./bits";
+import BgImage from "./BgImage";
 import DetailCard from "./DetailCard";
 import { Icon, type IconName } from "./icons";
 import { CountUp } from "./motion";
@@ -414,11 +415,10 @@ export function About({ compact = false }: { compact?: boolean }) {
   const shown = compact ? facts.slice(0, 4) : facts;
   return (
     <section className="band photo-sec on-dark" id="about" aria-labelledby="about-title">
-      <div
+      <BgImage
         className="photo-bg"
-        role="img"
-        aria-label="A home office desk with a monitor in front of a bay window"
-        style={{ backgroundImage: "var(--img-about)" }}
+        src="/images/about.webp"
+        alt="A home office desk with a monitor in front of a bay window"
       />
       <div className="photo-scrim" aria-hidden="true" />
       <div className="wrap about about--overlay">

@@ -17,7 +17,7 @@ export type ServicePage = {
   description: string;
   serviceType: string;
   modified: string;
-  image: { css: string; alt: string };
+  image: { src: string; alt: string };
   /** The answer first paragraph. The first sentence is bold on the page. */
   answer: [string, string];
   included: { lead: string; text: string; icon: IconName }[];
@@ -40,7 +40,7 @@ export const servicePages: ServicePage[] = [
       "Customer and technical support outsourcing from a Top Rated agency in the Philippines: live chat, email, voice, and SaaS support, managed on your hours.",
     serviceType: "Customer support outsourcing",
     modified: "2026-12-06",
-    image: { css: "var(--img-front)", alt: "A support headset with a microphone beside a laptop in a home office" },
+    image: { src: "/images/front.webp", alt: "A support headset with a microphone beside a laptop in a home office" },
     answer: [
       "Imperium Solutions is a customer support outsourcing agency in the Philippines that runs managed support teams for SaaS, ecommerce, fintech, and other US, UK, and international businesses.",
       "The team answers live chat, email, and voice, manages tickets, and escalates what needs you, while Imperium handles hiring, training, scheduling, supervision, and quality checks.",
@@ -113,7 +113,7 @@ export const servicePages: ServicePage[] = [
       "Imperium is a Top Rated VA agency in the Philippines on Upwork. Managed virtual assistants for inbox, calendar, CRM, lead follow ups, and executive support.",
     serviceType: "Virtual assistant and administrative support",
     modified: "2026-12-06",
-    image: { css: "var(--img-back)", alt: "Hands typing on a laptop at a desk by a window" },
+    image: { src: "/images/back.webp", alt: "Hands typing on a laptop at a desk by a window" },
     answer: [
       "Imperium Solutions is a virtual assistant agency in the Philippines that provides managed VAs for business owners, executives, and sales teams.",
       "They manage inboxes and calendars, keep the CRM clean, follow up on leads, and handle admin work, and Imperium trains, supervises, and quality checks them so you are not managing a freelancer.",
@@ -172,7 +172,7 @@ export const servicePages: ServicePage[] = [
       "Back office and operations outsourcing from the Philippines: project tracking, workflow management, documentation, and reporting by a Top Rated managed team.",
     serviceType: "Project management and operations support",
     modified: "2026-11-30",
-    image: { css: "var(--img-h-saas)", alt: "Analytics dashboard with charts on a dark screen" },
+    image: { src: "/images/h-saas.webp", alt: "Analytics dashboard with charts on a dark screen" },
     answer: [
       "Imperium Solutions runs back office and operations teams from the Philippines that keep projects tracked, workflows documented, and reports on time.",
       "You set the processes and standards, and Imperium recruits, trains, supervises, and reports on the team that runs them.",

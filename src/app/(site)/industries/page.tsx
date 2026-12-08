@@ -12,7 +12,7 @@ export default function Page() {
       <PageHero
         title="Support teams for every industry"
         lede="Real estate, healthcare, property management, ecommerce, and more. The managed model stays the same whatever you sell."
-        image="var(--img-h-realestate)"
+        image="/images/h-realestate.webp"
         imageAlt="A large house at dusk with lights on the porch"
       />
       <Breadcrumbs path="/industries" />

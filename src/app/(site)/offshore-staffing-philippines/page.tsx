@@ -24,7 +24,7 @@ export default function Page() {
       <PageHero
         title="Offshore staffing agency in the Philippines"
         lede="Managed customer support, virtual assistant, and back office teams for US, UK, and international businesses. Top Rated on Upwork with 100% Job Success."
-        image="var(--img-front)"
+        image="/images/front.webp"
         imageAlt="A support headset with a microphone beside a laptop in a home office"
       />
       <Breadcrumbs path={PATH} />
@@ -37,7 +37,7 @@ export default function Page() {
       <Split
         id="what-is-an-offshore-agency"
         title="What is an offshore staffing agency?"
-        image="var(--img-about)"
+        image="/images/about.webp"
         imageAlt="A home office desk with a monitor in front of a bay window"
       >
         <p>

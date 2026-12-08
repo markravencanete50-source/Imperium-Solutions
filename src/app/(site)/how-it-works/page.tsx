@@ -14,8 +14,8 @@ export default function Page() {
       <PageHero
         title="A managed operation in 90 days"
         lede="You set the standards. We staff, train, launch, and report, following the same plan every time."
-        image="var(--img-model)"
-        imageAlt="Headphones and a laptop on a desk"
+        image="/images/model.webp"
+        imageAlt="Black over-ear headphones beside a laptop keyboard on a dark desk"
       />
       <Breadcrumbs path="/how-it-works" />
       <OpsStory />

@@ -12,7 +12,7 @@ export default function Page() {
       <PageHero
         title="Results you can check"
         lede="Every figure here comes from our public Upwork profile: 100% Job Success across 27 jobs."
-        image="var(--img-h-saas)"
+        image="/images/h-saas.webp"
         imageAlt="Analytics dashboard with charts on a dark screen"
       />
       <Breadcrumbs path="/results" />

@@ -14,7 +14,7 @@ export default function Page() {
       <PageHero
         title="Work with Imperium"
         lede="We hire customer support, virtual assistance, and operations people who work from home on client hours."
-        image="var(--img-back)"
+        image="/images/back.webp"
         imageAlt="Hands typing on a laptop at a desk by a window"
         actions="none"
       />

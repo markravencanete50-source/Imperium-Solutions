@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { industries } from "@/lib/content";
 import { Icon } from "./icons";
+import BgImage from "./BgImage";
 
 // Home hero: one photograph across the full width, an even navy overlay, and the type on top.
 // Industries with work on record sit in a panel inside the overlay (no slideshow).
@@ -13,7 +14,13 @@ export default function Hero({ children }: { children?: ReactNode }) {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-bg" role="img" aria-label="Headphones and a laptop on a desk" />
+        <BgImage
+          className="hero-bg"
+          src="/images/model.webp"
+          alt="Black over-ear headphones beside a laptop keyboard on a dark desk"
+          position="center 40%"
+          preload
+        />
         <div className="hero-scrim" aria-hidden="true" />
         <div className="wrap hero-inner">
           <p className="hero-eyebrow" data-load="" style={d(0.05)}>

@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { Icon, type IconName } from "./icons";
+import BgImage from "./BgImage";
 
 // Small server components shared by the page sections.
 
@@ -57,7 +58,7 @@ export function IconLine({ icon, children }: { icon: IconName; children: ReactNo
   );
 }
 
-/** Hero for the inner pages: the title, one line, the next step. A photograph, when given, fills the background under a navy overlay. */
+/** Hero for the inner pages: the title, one line, the next step. A photograph (a path under /images, with alt text), when given, fills the background under a navy overlay. */
 export function PageHero({
   title,
   lede,
@@ -75,7 +76,7 @@ export function PageHero({
     <section className={`page-hero${image ? " has-img photo-sec on-dark" : ""}`}>
       {image ? (
         <>
-          <div className="photo-bg" role="img" aria-label={imageAlt ?? ""} style={{ backgroundImage: image }} />
+          <BgImage className="photo-bg" src={image} alt={imageAlt ?? ""} preload />
           <div className="photo-scrim" aria-hidden="true" />
         </>
       ) : null}

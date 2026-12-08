@@ -14,8 +14,8 @@ export default function Page() {
       <PageHero
         title="What clients say"
         lede="Reviews from completed Upwork contracts, quoted word for word."
-        image="var(--img-model)"
-        imageAlt="Headphones and a laptop on a desk"
+        image="/images/model.webp"
+        imageAlt="Black over-ear headphones beside a laptop keyboard on a dark desk"
       />
       <Breadcrumbs path="/testimonials" />
       <section className="band" aria-labelledby="reviews-title">
