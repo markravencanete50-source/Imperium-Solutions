@@ -193,6 +193,7 @@ export default function Page() {
       <RelatedLinks
         tone="raise"
         items={[
+          { href: "/blog/customer-service-outsourcing-philippines", title: "Customer service outsourcing in the Philippines", text: "Costs, benefits, and how to choose a provider." },
           { href: "/results", title: "Results", text: "The engagements and Upwork figures behind the Top Rated status." },
           { href: "/how-it-works", title: "How it works", text: "What you provide, what we manage, and the full 90 day plan." },
         ]}

@@ -318,6 +318,7 @@ export const supportCostPost: Post = {
     },
   ],
   related: [
+    { href: "/blog/customer-service-outsourcing-philippines", title: "Customer service outsourcing in the Philippines", text: "Costs, benefits, and how to choose a provider." },
     { href: "/services/outsourced-customer-support", title: "Outsourced customer support", text: "Live chat, email, and voice support, managed on your hours." },
     { href: "/offshore-staffing-philippines", title: "Offshore staffing in the Philippines", text: "Why businesses choose a managed offshore team." },
   ],

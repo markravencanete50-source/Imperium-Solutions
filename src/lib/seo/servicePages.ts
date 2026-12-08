@@ -96,6 +96,11 @@ export const servicePages: ServicePage[] = [
         text: "How a SaaS company can tell when it is time.",
       },
       {
+        href: "/blog/customer-service-outsourcing-philippines",
+        title: "Customer service outsourcing in the Philippines",
+        text: "Costs, benefits, and how to choose a provider.",
+      },
+      {
         href: "/blog/customer-support-outsourcing-cost",
         title: "What outsourced support costs",
         text: "Illustrative hourly ranges, a cost comparison, and how to work out ROI.",

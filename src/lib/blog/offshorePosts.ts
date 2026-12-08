@@ -261,6 +261,7 @@ export const hireOffshoreTeamPost: Post = {
     },
   ],
   related: [
+    { href: "/blog/customer-service-outsourcing-philippines", title: "Customer service outsourcing in the Philippines", text: "Costs, benefits, and how to choose a provider." },
     { href: "/offshore-staffing-philippines", title: "Offshore staffing in the Philippines", text: "How a managed offshore team works and the record behind it." },
     { href: "/how-it-works", title: "How it works", text: "The first 90 days, step by step." },
   ],
@@ -424,6 +425,7 @@ export const offshoreVsNearshorePost: Post = {
     },
   ],
   related: [
+    { href: "/blog/customer-service-outsourcing-philippines", title: "Customer service outsourcing in the Philippines", text: "Costs, benefits, and how to choose a provider." },
     { href: "/services/outsourced-customer-support", title: "Outsourced customer support", text: "Live chat, email, and voice support on your hours." },
     { href: "/offshore-staffing-philippines", title: "Offshore staffing in the Philippines", text: "Why businesses choose a managed offshore team." },
   ],

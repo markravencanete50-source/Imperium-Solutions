@@ -336,6 +336,7 @@ export const bestCompaniesPost: Post = {
     },
   ],
   related: [
+    { href: "/blog/customer-service-outsourcing-philippines", title: "Customer service outsourcing in the Philippines", text: "Costs, benefits, and how to choose a provider." },
     { href: "/services/outsourced-customer-support", title: "Outsourced customer support", text: "Live chat, email, and voice support, managed on your hours." },
     { href: "/blog/customer-support-outsourcing-cost", title: "Customer support outsourcing cost", text: "Illustrative hourly ranges and what drives the total cost." },
   ],
